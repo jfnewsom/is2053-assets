@@ -140,7 +140,13 @@ def build(d):
     if ov.get("textbookReference"):
         cards.append((icon("bookex"), "Textbook Reference", f'<p>{ov["textbookReference"]}</p>'))
     from render_lab import AI_NOTICE_HTML
-    body = f'<p class="sx-lead">{ov["body"]}</p>'
+    body = ""
+    if ov.get("heroImage"):
+        # The walkthrough deck's opener (Spring 2027 art), beside the intro.
+        hero = ov["heroImage"]
+        body += (f'<figure class="sx-hero"><img src="{ASSETS_URL}{H.escape(hero["src"])}" '
+                 f'alt="{H.escape(hero["alt"])}" loading="lazy"></figure>')
+    body += f'<p class="sx-lead">{ov["body"]}</p>'
     body += AI_NOTICE_HTML.format(icon=C.CALLOUT_ICONS["tip"].strip())
     if ov.get("mentorQuote"):
         body += C.render_mentor_quote(ov["mentorQuote"])
@@ -235,6 +241,9 @@ body{margin:0}
 .sx-head .lc-topper-title{flex:1;min-width:0}
 .sx-logo{height:56px;width:auto}
 .sx-lead{font-size:1.25em;line-height:1.45}
+.sx-hero{float:right;width:min(42%,440px);margin:4px 0 12px 28px}
+.sx-hero img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
+@media (max-width:700px){.sx-hero{float:none;width:100%;max-width:440px;margin:0 auto 12px}}
 .sx-back{display:inline-block;margin:0 0 10px;font-weight:700;color:#FFCC00;text-decoration:none}
 .sx-botnav{margin-top:28px;padding-top:14px;border-top:2px solid rgba(255,255,255,.15);text-align:right;min-height:10px}
 .sx-next{display:inline-block;font:700 20px Roboto,sans-serif;color:#000;background:#FFCC00;padding:10px 18px;border-radius:4px;
