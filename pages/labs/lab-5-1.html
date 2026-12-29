@@ -2685,7 +2685,12 @@ lab-5-1.py  (your Lab 4.3, carried forward)
 const qs=new URLSearchParams(location.search), nav=document.querySelector('.sx-tabs');
 const inIframe=window.self!==window.top, pos={}; let cur=null;
 function show(id,push){
-  if(!document.getElementById('p-'+id)) id='start';
+  let spot=null;
+  if(!document.getElementById('p-'+id)){
+    spot=id?document.getElementById(id):null;
+    const owner=spot&&spot.closest('.sx-panel');
+    id=owner?owner.dataset.tab:'start';
+  }
   if(cur) pos[cur]=scrollY;
   document.querySelectorAll('.sx-panel').forEach(p=>p.hidden=p.dataset.tab!==id);
   document.querySelectorAll('.sx-tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
@@ -2694,8 +2699,10 @@ function show(id,push){
   scrollTo(0,pos[id]||0);
   if(push) history.replaceState(null,'','#'+id);
   document.getElementById('sx-newtab').href=location.href.split('#')[0]+'#'+id;
+  if(spot) spot.scrollIntoView();
   fades(); diag();
 }
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-tab]'); if(a){e.preventDefault();show(a.dataset.tab,true);return;}
   const c=e.target.closest('.sx-card'); if(!c)return;

@@ -14,28 +14,66 @@ import os
 import sys
 
 import components as C
+import render_lab_tabbed as T
 
 
-def header_template(meta):
-    """Return the starting code students copy for a new ProgEx file."""
+def header_template(meta, comments):
+    """Return the starting code, with one comment marking each step."""
     top = (f'"""\nProgEx {meta["number"]}: {meta["title"]}\n\n'
            'Student Name:\nUTSA ID:\nSection:\n"""\n')
     if meta["chapter"] < 2:
-        return top
-    return (top + '\n\ndef main():\n    """Run the program."""\n\n\n'
-            "if __name__ == '__main__':\n    main()\n")
+        lines = comments.get("main") or ["Type your line below"]
+        body = "".join(f"\n# {text}\n\n" for text in lines)
+        return top + body.rstrip() + "\n"
+    number = 0
+    for text in comments.get("top", []):
+        number += 1
+        top += f"\n\n# {number}. {text}\n"
+    top += '\n\ndef main():\n    """Run the program."""\n'
+    steps = []
+    for text in comments.get("main", []):
+        number += 1
+        steps.append(f"    # {number}. {text}\n")
+    return top + "\n".join(steps) + "\n\nif __name__ == '__main__':\n    main()\n"
 
 
-def card(color, title, sub, body):
-    return (C.card_open(color) + C.topper(title, sub) + C.panel_open()
-            + body + C.panel_close() + C.card_close())
+def getting_started(data):
+    """Return the numbered first moves for a new student."""
+    meta = data["meta"]
+    number = meta["number"]
+    name = f"progex-{number.replace('.', '-')}.py"
+    asks = any(test.get("inputs") for test in data["tests"])
+    run = ("Click the <strong>Run</strong> &#9654; button, "
+           + ("answer the prompts, " if asks else "")
+           + "and compare with the test run.")
+    items = [
+        f"In your course folder, open <code>code/progex/ch{meta['chapter']:02d}"
+        "</code>. Make the folders if you don't have them.",
+        f"In VS Code, choose <strong>File &gt; New File</strong> and save it "
+        f"there as <code>{name}</code>.",
+        "Copy the starting code below, paste it in, and add your name, ID, "
+        "and section.",
+        ("Work down the comments one at a time. The Steps below give "
+         "the details."),
+        run,
+    ]
+    if number == "1.1":
+        items[0] = ("In VS Code, choose <strong>File &gt; Open Folder</strong> "
+                    "and open <code>code/progex/ch01</code>. Make the folders "
+                    "if you don't have them.")
+        items[1] = ("Choose <strong>File &gt; New File</strong>, then "
+                    f"<strong>File &gt; Save</strong>, and name it "
+                    f"<code>{name}</code>. The <code>.py</code> on the end "
+                    "tells VS Code it's Python.")
+        items[3] = "Type your line under the comment, then save."
+    return h3("Getting Started") + C.render_instructions({"items": items})
 
 
 def h3(label):
     return f'    <div class="lc-h3 lc-h3--yellow">{label}</div>\n'
 
 
-def overview_card(data):
+def overview_body(data):
     meta, example = data["meta"], data["example"]
     files = ", ".join(f"<code>{f}</code>" for f in meta["files"])
     body = C.render_videos(C.videos_for_chapter(meta["chapter"]))
@@ -54,20 +92,22 @@ def overview_card(data):
     if meta["chapter"] >= 2:
         body += ('    <p>The example skips <code>main()</code> to stay short. '
                  'Your program needs it.</p>\n')
+    body += ("    <p><strong>Look at the code we gave you.</strong> What "
+             "would you need to change to get it to accomplish the new task? "
+             "It's okay to look at code and rework it to do new things.</p>\n")
     if data.get("bookRef"):
         body += h3("In the Book")
         body += f'    <p>For extra reference: {data["bookRef"]}.</p>\n'
     body += h3("Filename") + f"    <p>{files}</p>\n"
-    return (C.card_open("blue")
-            + C.topper_with_badge("PROGEX", meta["number"], meta["title"],
-                                  f'Chapter {meta["chapter"]}')
-            + C.panel_open() + body + C.panel_close() + C.card_close())
+    return body
 
 
-def build_card(data):
+def build_body(data):
     meta, block = data["meta"], data.get("data")
-    body = h3("Start Your File")
-    body += C.render_code_block({"code": header_template(meta)})
+    body = getting_started(data)
+    body += h3("Start Your File")
+    body += C.render_code_block(
+        {"code": header_template(meta, data.get("comments", {}))})
     if block:
         body += h3("Your Data (copy and paste)")
         if block["type"] == "file":
@@ -81,10 +121,10 @@ def build_card(data):
         steps.insert(0, "Fill in the header. Put your program inside "
                         "<code>main()</code>.")
     body += C.render_instructions({"items": steps})
-    return card("green", "Build It", "Step by step", body)
+    return body
 
 
-def test_card(data):
+def test_body(data):
     body = ('    <p>Enter exactly what each test run shows and compare every '
             'character, including spaces and punctuation. CodeGrade checks '
             'the full output.</p>\n')
@@ -93,7 +133,7 @@ def test_card(data):
                          else "Expected output")
         body += C.render_output_block({"output": test["output"],
                                        "label": label})
-    return card("orange", "Test It", "Match it exactly", body)
+    return body
 
 
 def render(data, path):
@@ -118,12 +158,22 @@ def render(data, path):
         "Ask in the course Discord and describe the error without posting "
         "your code",
     ]}
-    html = C.html_head(f"ProgEx {number}: {meta['title']} | IS2053")
-    html += overview_card(data) + build_card(data) + test_card(data)
-    html += C.render_final_checklist(checklist)
-    html += C.render_need_help(need_help, max(1, meta["chapter"] // 2),
-                               C.videos_for_chapter(meta["chapter"]))
-    html += C.html_foot()
+    videos = C.videos_for_chapter(meta["chapter"])
+    finish = T.inner(C.render_final_checklist(checklist))
+    help_card = T.inner(C.render_need_help(
+        need_help, max(1, meta["chapter"] // 2), videos))
+    finish += T.cards_row([(T.icon("info"), "Need Help?", help_card)])
+
+    def head(title):
+        return T.header("PROGEX", number, title)
+
+    tabs = [
+        ("start", "Start", "path", head(meta["title"]), overview_body(data)),
+        ("build", "Build", "path", head("Build It"), build_body(data)),
+        ("test", "Test", "path", head("Test It"), test_body(data)),
+        ("finish", "Finish", "path", head("Before You Submit"), finish),
+    ]
+    html = T.page(data, tabs)
     with open(path, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"  Rendered -> {path}")

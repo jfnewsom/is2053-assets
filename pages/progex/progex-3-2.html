@@ -1,36 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProgEx 3.2: Ride Check | IS2053</title>
-    <link rel="icon" type="image/png" href="https://jfnewsom.github.io/is2053-assets/favicon.png">
-    <link rel="stylesheet" href="../../labs.css">
-</head>
-<body>
-<div class="lc-wrapper">
-<div class="lc-card lc-card--blue">
-  <div class="lc-topper">
-    <table style="width: 100%; border-collapse: collapse;">
-      <tr>
-        <td style="width: 1%; white-space: nowrap; vertical-align: bottom; padding: 0;">
-          <div class="lc-lab-badge">
-            <div class="lc-lab-badge__word">PROGEX</div>
-            <div class="lc-lab-badge__num">3.2</div>
-          </div>
-        </td>
-        <td style="vertical-align: bottom; padding: 0 0 0 16px;">
-          <div class="lc-topper-title">Ride Check</div>
-        </td>
-        <td style="width: 1%; white-space: nowrap; vertical-align: bottom; padding: 0 0 0 16px; text-align: right;">
-          <img src="../../branding/BatCity-logo-3D.png" alt="Bat City Collective" style="height: 120px; width: auto; display: block;">
-        </td>
-      </tr>
-    <tr><td colspan="3" style="padding: 10px 0 0 0;"><div class="lc-sub-banner">Chapter 3</div></td></tr>
-    </table>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ride Check | IS2053</title>
+<link rel="icon" type="image/png" href="https://jfnewsom.github.io/is2053-assets/favicon.png">
+<link rel="stylesheet" href="../../labs.css">
+<style>
+body{margin:0}
+.sx-bar{position:sticky;top:0;z-index:20;background:#0a0a0a;display:flex;align-items:flex-end;padding:8px 8px 0;margin-bottom:2px}
+.sx-scroller{position:relative;flex:1;min-width:0}
+.sx-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.sx-tabs::-webkit-scrollbar{display:none}
+.sx-tab{flex:0 0 auto;padding:9px 16px;font:700 15px/1 Roboto,sans-serif;color:#B0B8C4;text-decoration:none;
+  border:2px solid #2a2a2a;border-bottom:0;border-radius:6px 6px 0 0;white-space:nowrap}
+.sx-tab:hover{color:#F5F5F5;border-color:var(--tab)}
+.sx-tab--ref{font-weight:400;border-style:dashed}
+.sx-tab--path+.sx-tab--ref{margin-left:20px}
+.sx-tab[aria-selected=true]{background:var(--tab);border-color:var(--tab);color:#000}
+.sx-fade{position:absolute;top:0;bottom:0;width:44px;display:none;align-items:center;border:0;cursor:pointer;
+  color:#FFCC00;font:700 26px/1 Roboto,sans-serif;z-index:2}
+.sx-fade.l{left:0;justify-content:flex-start;background:linear-gradient(90deg,#0a0a0a 60%,transparent)}
+.sx-fade.r{right:0;justify-content:flex-end;background:linear-gradient(270deg,#0a0a0a 60%,transparent)}
+.sx-fade.on{display:flex}
+.sx-newtab{flex:0 0 auto;align-self:center;margin:0 4px 6px 10px;color:#B0B8C4;font:13px Roboto,sans-serif;white-space:nowrap}
+.lc-wrapper,.sx-main{padding:0}
+.sx-panel .lc-card{margin:0;border-radius:0 0 8px 8px}
+.sx-head{display:flex;align-items:center;gap:16px}
+.sx-head .lc-topper-title{flex:1;min-width:0}
+.sx-logo{height:56px;width:auto}
+.sx-lead{font-size:1.25em;line-height:1.45}
+.sx-hero{float:right;width:min(42%,440px);margin:4px 0 12px 28px}
+.sx-hero img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
+@media (max-width:700px){.sx-hero{float:none;width:100%;max-width:440px;margin:0 auto 12px}}
+.sx-back{display:inline-block;margin:0 0 10px;font-weight:700;color:#FFCC00;text-decoration:none}
+.sx-botnav{margin-top:28px;padding-top:14px;border-top:2px solid rgba(255,255,255,.15);text-align:right;min-height:10px}
+.sx-next{display:inline-block;font:700 20px Roboto,sans-serif;color:#000;background:#FFCC00;padding:10px 18px;border-radius:4px;
+  box-shadow:4px 4px 0 #000;text-decoration:none}
+.sx-hint{opacity:.85}
+.sx-hint a{color:#00FFFF}
+.sx-cards{margin-top:24px}
+.sx-cards__row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.sx-card{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;cursor:pointer;
+  background:rgba(0,0,0,.55);color:#F5F5F5;border:2px solid rgba(255,255,255,.25);border-radius:6px;font:600 14px Roboto,sans-serif}
+.sx-card__icon{width:40px;height:40px;flex:0 0 40px;border:2px solid #000;border-radius:50%;box-shadow:2px 2px 0 #000;display:flex;align-items:center;justify-content:center}
+.sx-card__icon svg{width:24px;height:24px;display:block}
+.sx-card[aria-expanded=true]{border-color:#FFCC00;color:#FFCC00}
+.sx-cardpanel{margin-top:10px}
+.lc-objectives li{display:block} .lc-objectives li::before{margin-right:10px}
+#sx-diag{position:fixed;left:6px;bottom:6px;z-index:30;pointer-events:none;opacity:.85;background:#111;border:1px solid #444;
+  color:#0f0;font:11px/1.35 monospace;padding:6px 8px;white-space:pre}
+</style></head><body>
+<div class="sx-bar">
+  <div class="sx-scroller">
+    <button class="sx-fade l" aria-label="More tabs to the left">&lsaquo;</button>
+    <nav class="sx-tabs" role="tablist"><a class="sx-tab sx-tab--path" role="tab" href="#start" data-tab="start" style="--tab:#0055FF">Start</a><a class="sx-tab sx-tab--path" role="tab" href="#build" data-tab="build" style="--tab:#39FF14">Build</a><a class="sx-tab sx-tab--path" role="tab" href="#test" data-tab="test" style="--tab:#FF6B1A">Test</a><a class="sx-tab sx-tab--path" role="tab" href="#finish" data-tab="finish" style="--tab:#FF1744">Finish</a></nav>
+    <button class="sx-fade r" aria-label="More tabs to the right">&rsaquo;</button>
   </div>
-  <div class="lc-panel">
-    <div class="lc-videos"><button type="button" class="lc-video" data-src="https://utsa.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=b7ec0d64-91a7-4dc9-a033-b45d010d5e86&autoplay=true&offerviewer=true&showtitle=true&showbrand=false&captions=false&interactivity=all" data-title="Chapter 3 video" onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.title=this.dataset.title;f.allow='autoplay';f.allowFullscreen=true;f.className='lc-video__frame';this.replaceWith(f)"><span class="lc-video__play">&#9654;</span>Chapter 3 video</button></div>
+  <a class="sx-newtab" id="sx-newtab" href="#" target="_blank" rel="noopener" hidden>Open in new tab &#8599;</a>
+</div>
+<main class="sx-main"><section class="sx-panel" id="p-start" data-tab="start" hidden><div class="lc-card lc-card--blue"><div class="lc-topper"><div class="sx-head"><div class="lc-lab-badge"><div class="lc-lab-badge__word">PROGEX</div><div class="lc-lab-badge__num">3.2</div></div><div class="lc-topper-title">Ride Check</div><img class="sx-logo" src="../../branding/BatCity-logo-3D.png" alt="Bat City Collective"></div></div><div class="lc-panel">    <div class="lc-videos"><button type="button" class="lc-video" data-src="https://utsa.hosted.panopto.com/Panopto/Pages/Embed.aspx?id=b7ec0d64-91a7-4dc9-a033-b45d010d5e86&autoplay=true&offerviewer=true&showtitle=true&showbrand=false&captions=false&interactivity=all" data-title="Chapter 3 video" onclick="var f=document.createElement('iframe');f.src=this.dataset.src;f.title=this.dataset.title;f.allow='autoplay';f.allowFullscreen=true;f.className='lc-video__frame';this.replaceWith(f)"><span class="lc-video__play">&#9654;</span>Chapter 3 video</button></div>
     <p>Decide whether a rider can get on a ride alone, with an adult, or not at all.</p>
     <div class="lc-h3 lc-h3--yellow">What You'll Practice</div>
     <p><code>and, nested if</code></p>
@@ -54,18 +81,19 @@ Come on in.
 </pre>
     </div>
     <p>The example skips <code>main()</code> to stay short. Your program needs it.</p>
+    <p><strong>Look at the code we gave you.</strong> What would you need to change to get it to accomplish the new task? It's okay to look at code and rework it to do new things.</p>
     <div class="lc-h3 lc-h3--yellow">In the Book</div>
     <p>For extra reference: Program 3-7 in the 6th Edition.</p>
     <div class="lc-h3 lc-h3--yellow">Filename</div>
     <p><code>progex-3-2.py</code></p>
-  </div>
-</div>
-<div class="lc-card lc-card--green">
-  <div class="lc-topper">
-    <div class="lc-topper-title">Build It</div>
-    <div class="lc-sub-banner">Step by step</div>
-  </div>
-  <div class="lc-panel">
+<div class="sx-botnav"><a class="sx-next" href="#build" data-tab="build">Next: Build &rarr;</a></div></div></div></section><section class="sx-panel" id="p-build" data-tab="build" hidden><div class="lc-card lc-card--green"><div class="lc-topper"><div class="sx-head"><div class="lc-lab-badge"><div class="lc-lab-badge__word">PROGEX</div><div class="lc-lab-badge__num">3.2</div></div><div class="lc-topper-title">Build It</div><img class="sx-logo" src="../../branding/BatCity-logo-3D.png" alt="Bat City Collective"></div></div><div class="lc-panel"><a class="sx-back" href="#start" data-tab="start">&larr; Back: Start</a>    <div class="lc-h3 lc-h3--yellow">Getting Started</div>
+    <ol>
+      <li>In your course folder, open <code>code/progex/ch03</code>. Make the folders if you don't have them.</li>
+      <li>In VS Code, choose <strong>File &gt; New File</strong> and save it there as <code>progex-3-2.py</code>.</li>
+      <li>Copy the starting code below, paste it in, and add your name, ID, and section.</li>
+      <li>Work down the comments one at a time. The Steps below give the details.</li>
+      <li>Click the <strong>Run</strong> &#9654; button, answer the prompts, and compare with the test run.</li>
+    </ol>
     <div class="lc-h3 lc-h3--yellow">Start Your File</div>
     <div class="lc-code-block">
       <pre>
@@ -78,8 +106,16 @@ Section:
 &quot;&quot;&quot;</span>
 
 
+<span class="sy-cm"># 1. Create the two constants</span>
+
+
 <span class="sy-kw">def</span> <span class="sy-fn">main</span><span class="sy-op">(</span><span class="sy-op">)</span><span class="sy-op">:</span>
     <span class="sy-str">&quot;&quot;&quot;Run the program.&quot;&quot;&quot;</span>
+    <span class="sy-cm"># 2. Ask for the height and age</span>
+
+    <span class="sy-cm"># 3. Decide whether the rider can ride alone</span>
+
+    <span class="sy-cm"># 4. Otherwise, use a nested if</span>
 
 
 <span class="sy-kw">if</span> __name__ <span class="sy-op">==</span> <span class="sy-str">&#x27;__main__&#x27;</span><span class="sy-op">:</span>
@@ -95,15 +131,7 @@ Section:
       <li>Otherwise, use a nested <code>if</code>: tall enough means they can ride with an adult; if not, they are too short.</li>
       <li>Test all three outcomes, including a height of exactly 48 and an age of exactly 10.</li>
     </ol>
-  </div>
-</div>
-<div class="lc-card lc-card--orange">
-  <div class="lc-topper">
-    <div class="lc-topper-title">Test It</div>
-    <div class="lc-sub-banner">Match it exactly</div>
-  </div>
-  <div class="lc-panel">
-    <p>Enter exactly what each test run shows and compare every character, including spaces and punctuation. CodeGrade checks the full output.</p>
+<div class="sx-botnav"><a class="sx-next" href="#test" data-tab="test">Next: Test &rarr;</a></div></div></div></section><section class="sx-panel" id="p-test" data-tab="test" hidden><div class="lc-card lc-card--orange"><div class="lc-topper"><div class="sx-head"><div class="lc-lab-badge"><div class="lc-lab-badge__word">PROGEX</div><div class="lc-lab-badge__num">3.2</div></div><div class="lc-topper-title">Test It</div><img class="sx-logo" src="../../branding/BatCity-logo-3D.png" alt="Bat City Collective"></div></div><div class="lc-panel"><a class="sx-back" href="#build" data-tab="build">&larr; Back: Build</a>    <p>Enter exactly what each test run shows and compare every character, including spaces and punctuation. CodeGrade checks the full output.</p>
     <div class="lc-output lc-output--file">
       <div class="lc-output__label">Test run 1</div>
       <pre>
@@ -128,16 +156,7 @@ Enter your age: 12
 Sorry, you must be at least 48 inches tall.
 </pre>
     </div>
-  </div>
-</div>
-<div class="lc-card lc-card--red">
-
-  <div class="lc-topper">
-    <div class="lc-topper-title">Final Checklist</div>
-    <div class="lc-sub-banner">Check It Before You Wreck It</div>
-  </div>
-
-  <div class="lc-panel">
+<div class="sx-botnav"><a class="sx-next" href="#finish" data-tab="finish">Next: Finish &rarr;</a></div></div></div></section><section class="sx-panel" id="p-finish" data-tab="finish" hidden><div class="lc-card lc-card--red"><div class="lc-topper"><div class="sx-head"><div class="lc-lab-badge"><div class="lc-lab-badge__word">PROGEX</div><div class="lc-lab-badge__num">3.2</div></div><div class="lc-topper-title">Before You Submit</div><img class="sx-logo" src="../../branding/BatCity-logo-3D.png" alt="Bat City Collective"></div></div><div class="lc-panel"><a class="sx-back" href="#test" data-tab="test">&larr; Back: Test</a>
 
     <div class="lc-h3 lc-h3--yellow">Before You Submit</div>
     <ul class="lc-checklist">
@@ -177,16 +196,11 @@ Sorry, you must be at least 48 inches tall.
     <p>Use what the book covers through Chapter 3. Anything outside that toolbox isn't needed.</p>
     <div class="lc-h3 lc-h3--yellow">Academic Integrity</div>
     <p>All submitted code must be your own work. You may use your textbook, class notes, the BookEx reference guides, and course-provided resources. Do not share code with other students or submit AI-generated solutions as your own. If you are unsure whether a resource is permitted, ask first.</p>
-  </div>
-</div>
-<div class="lc-card lc-card--purple">
-
-  <div class="lc-topper">
-    <div class="lc-topper-title">Need Help?</div>
-    <div class="lc-sub-banner">Look No Further!</div>
-  </div>
-
-  <div class="lc-panel">
+  <div class="sx-cards"><div class="sx-cards__row"><button class="sx-card" data-i="0" aria-expanded="false"><span class="sx-card__icon" style="background:#0055FF"><svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="15" cy="15" r="11" stroke="#000" stroke-width="2.5"/>
+        <line x1="15" y1="13" x2="15" y2="21" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="15" cy="9.5" r="1.5" fill="#000"/>
+    </svg></span><span>Need Help?</span></button></div><div class="sx-cardpanel" data-i="0" hidden>
 
     <div class="lc-h3 lc-h3--yellow">If You Get Stuck</div>
     <ul>
@@ -226,10 +240,48 @@ Sorry, you must be at least 48 inches tall.
         <div class="lc-contact-card__value">Submit early and often. Feedback is instant and submissions are unlimited</div>
       </div>
     </div>
-  </div>
-</div>
-
-</div>
-<script src="https://jfnewsom.github.io/is2053-assets/nav.js"></script>
-</body>
-</html>
+  </div></div><div class="sx-botnav"></div></div></div></section></main>
+<div id="sx-diag" hidden></div>
+<script>
+(function(){
+const qs=new URLSearchParams(location.search), nav=document.querySelector('.sx-tabs');
+const inIframe=window.self!==window.top, pos={}; let cur=null;
+function show(id,push){
+  let spot=null;
+  if(!document.getElementById('p-'+id)){
+    spot=id?document.getElementById(id):null;
+    const owner=spot&&spot.closest('.sx-panel');
+    id=owner?owner.dataset.tab:'start';
+  }
+  if(cur) pos[cur]=scrollY;
+  document.querySelectorAll('.sx-panel').forEach(p=>p.hidden=p.dataset.tab!==id);
+  document.querySelectorAll('.sx-tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
+  cur=id;
+  const a=nav.querySelector('[aria-selected=true]'); if(a) a.scrollIntoView({block:'nearest',inline:'center'});
+  scrollTo(0,pos[id]||0);
+  if(push) history.replaceState(null,'','#'+id);
+  document.getElementById('sx-newtab').href=location.href.split('#')[0]+'#'+id;
+  if(spot) spot.scrollIntoView();
+  fades(); diag();
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-tab]'); if(a){e.preventDefault();show(a.dataset.tab,true);return;}
+  const c=e.target.closest('.sx-card'); if(!c)return;
+  const box=c.closest('.sx-cards'), open=c.getAttribute('aria-expanded')==='true';
+  box.querySelectorAll('.sx-card').forEach(b=>b.setAttribute('aria-expanded','false'));
+  box.querySelectorAll('.sx-cardpanel').forEach(p=>p.hidden=true);
+  if(!open){c.setAttribute('aria-expanded','true');box.querySelector('.sx-cardpanel[data-i="'+c.dataset.i+'"]').hidden=false;}
+});
+const L=document.querySelector('.sx-fade.l'),R=document.querySelector('.sx-fade.r');
+function fades(){L.classList.toggle('on',nav.scrollLeft>4);R.classList.toggle('on',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4);}
+nav.addEventListener('scroll',fades); addEventListener('resize',()=>{fades();diag();});
+L.onclick=()=>nav.scrollBy({left:-nav.clientWidth*.7,behavior:'smooth'});R.onclick=()=>nav.scrollBy({left:nav.clientWidth*.7,behavior:'smooth'});
+if(inIframe) document.getElementById('sx-newtab').hidden=false;
+function diag(){ if(qs.get('diag')!=='1')return; const d=document.getElementById('sx-diag'); d.hidden=false;
+  d.textContent=['iframe: '+inIframe,'viewport: '+innerWidth+' x '+innerHeight,'page height: '+document.documentElement.scrollHeight,
+  'bar top: '+Math.round(document.querySelector('.sx-bar').getBoundingClientRect().top),'tab: '+cur].join('\n');}
+addEventListener('scroll',diag,{passive:true});
+show(location.hash.slice(1)||'start',false);
+})();
+</script></body></html>

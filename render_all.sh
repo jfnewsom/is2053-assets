@@ -71,6 +71,10 @@ done
 # Safety net: a renderer added later but never wired in here is invisible
 # otherwise. That is the exact failure this script exists to prevent.
 echo ""
+echo "Putting every page into tabs..."
+python3 tabify.py; note "tabify.py"
+
+echo ""
 echo "Checking for unwired renderers..."
 UNWIRED=0
 for s in render_*.py; do

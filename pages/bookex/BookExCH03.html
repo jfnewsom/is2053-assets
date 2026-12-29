@@ -1,568 +1,646 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookEx Chapter 3: Decision Structures and Boolean Logic | IS2053</title>
-    <link rel="icon" type="image/png" href="https://jfnewsom.github.io/is2053-assets/favicon.png">
-    <link rel="stylesheet" href="../../labs.css">
-</head>
-<body>
-<div class="lc-wrapper">
-<div class="lc-card lc-card--blue">
-  <div class="lc-topper">
-    <table style="width: 100%; border-collapse: collapse;">
-      <tr>
-        <td style="width: 1%; white-space: nowrap; vertical-align: bottom; padding: 0;">
-          <div class="lc-lab-badge">
-            <div class="lc-lab-badge__word">BOOKEX</div>
-            <div class="lc-lab-badge__num">3</div>
-          </div>
-        </td>
-        <td style="vertical-align: bottom; padding: 0 0 0 16px;">
-          <div class="lc-topper-title">Decision Structures and Boolean Logic</div>
-        </td>
-        <td style="width: 1%; white-space: nowrap; vertical-align: bottom; padding: 0 0 0 16px; text-align: right;">
-          <img src="../../branding/BatCity-logo-3D.png" alt="Bat City Collective" style="height: 120px; width: auto; display: block;">
-        </td>
-      </tr>
-    <tr><td colspan="3" style="padding: 10px 0 0 0;"><div class="lc-sub-banner">Chapter 3 &nbsp;&bull;&nbsp; 8 Programs</div></td></tr>
-    </table>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BookEx Chapter 3: Decision Structures and Boolean Logic | IS2053</title>
+<link href="https://jfnewsom.github.io/is2053-assets/favicon.png" rel="icon" type="image/png"/>
+<link href="../../labs.css" rel="stylesheet"/>
+<style>
+body{margin:0}
+.sx-bar{position:sticky;top:0;z-index:20;background:#0a0a0a;display:flex;align-items:flex-end;padding:8px 8px 0;margin-bottom:2px}
+.sx-scroller{position:relative;flex:1;min-width:0}
+.sx-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.sx-tabs::-webkit-scrollbar{display:none}
+.sx-tab{flex:0 0 auto;padding:9px 16px;font:700 15px/1 Roboto,sans-serif;color:#B0B8C4;text-decoration:none;
+  border:2px solid #2a2a2a;border-bottom:0;border-radius:6px 6px 0 0;white-space:nowrap}
+.sx-tab:hover{color:#F5F5F5;border-color:var(--tab)}
+.sx-tab--ref{font-weight:400;border-style:dashed}
+.sx-tab--path+.sx-tab--ref{margin-left:20px}
+.sx-tab[aria-selected=true]{background:var(--tab);border-color:var(--tab);color:#000}
+.sx-fade{position:absolute;top:0;bottom:0;width:44px;display:none;align-items:center;border:0;cursor:pointer;
+  color:#FFCC00;font:700 26px/1 Roboto,sans-serif;z-index:2}
+.sx-fade.l{left:0;justify-content:flex-start;background:linear-gradient(90deg,#0a0a0a 60%,transparent)}
+.sx-fade.r{right:0;justify-content:flex-end;background:linear-gradient(270deg,#0a0a0a 60%,transparent)}
+.sx-fade.on{display:flex}
+.sx-newtab{flex:0 0 auto;align-self:center;margin:0 4px 6px 10px;color:#B0B8C4;font:13px Roboto,sans-serif;white-space:nowrap}
+.lc-wrapper,.sx-main{padding:0}
+.sx-panel .lc-card{margin:0;border-radius:0 0 8px 8px}
+.sx-head{display:flex;align-items:center;gap:16px}
+.sx-head .lc-topper-title{flex:1;min-width:0}
+.sx-logo{height:56px;width:auto}
+.sx-lead{font-size:1.25em;line-height:1.45}
+.sx-hero{float:right;width:min(42%,440px);margin:4px 0 12px 28px}
+.sx-hero img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
+@media (max-width:700px){.sx-hero{float:none;width:100%;max-width:440px;margin:0 auto 12px}}
+.sx-back{display:inline-block;margin:0 0 10px;font-weight:700;color:#FFCC00;text-decoration:none}
+.sx-botnav{margin-top:28px;padding-top:14px;border-top:2px solid rgba(255,255,255,.15);text-align:right;min-height:10px}
+.sx-next{display:inline-block;font:700 20px Roboto,sans-serif;color:#000;background:#FFCC00;padding:10px 18px;border-radius:4px;
+  box-shadow:4px 4px 0 #000;text-decoration:none}
+.sx-hint{opacity:.85}
+.sx-hint a{color:#00FFFF}
+.sx-cards{margin-top:24px}
+.sx-cards__row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.sx-card{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;cursor:pointer;
+  background:rgba(0,0,0,.55);color:#F5F5F5;border:2px solid rgba(255,255,255,.25);border-radius:6px;font:600 14px Roboto,sans-serif}
+.sx-card__icon{width:40px;height:40px;flex:0 0 40px;border:2px solid #000;border-radius:50%;box-shadow:2px 2px 0 #000;display:flex;align-items:center;justify-content:center}
+.sx-card__icon svg{width:24px;height:24px;display:block}
+.sx-card[aria-expanded=true]{border-color:#FFCC00;color:#FFCC00}
+.sx-cardpanel{margin-top:10px}
+.lc-objectives li{display:block} .lc-objectives li::before{margin-right:10px}
+#sx-diag{position:fixed;left:6px;bottom:6px;z-index:30;pointer-events:none;opacity:.85;background:#111;border:1px solid #444;
+  color:#0f0;font:11px/1.35 monospace;padding:6px 8px;white-space:pre}
+.sx-panel .lc-card+.lc-card{margin-top:16px}
+@media print{.sx-bar,.sx-back,.sx-botnav{display:none!important}
+.sx-panel[hidden]{display:block!important}}
+.sx-bar{position:static}
+</style>
+</head><body>
+<div class="sx-bar">
+  <div class="sx-scroller">
+    <button class="sx-fade l" aria-label="More tabs to the left">&lsaquo;</button>
+    <nav class="sx-tabs" role="tablist"><a class="sx-tab sx-tab--path" role="tab" href="#t1-start" data-tab="t1-start" style="--tab:#0055FF">Start</a><a class="sx-tab sx-tab--path" role="tab" href="#t2-time-guide" data-tab="t2-time-guide" style="--tab:#FF6B1A">Time Guide</a><a class="sx-tab sx-tab--path" role="tab" href="#t3-programs" data-tab="t3-programs" style="--tab:#39FF14">Programs</a><a class="sx-tab sx-tab--path" role="tab" href="#t4-final-checklist" data-tab="t4-final-checklist" style="--tab:#FF1744">Final Checklist</a><a class="sx-tab sx-tab--path" role="tab" href="#t5-need-help" data-tab="t5-need-help" style="--tab:#BF40FF">Need Help?</a></nav>
+    <button class="sx-fade r" aria-label="More tabs to the right">&rsaquo;</button>
   </div>
-  <div class="lc-panel">
-    <p>Work through each Gaddis program in order. Chapter 3 is where Python starts making decisions. Type every program by hand and test each one with multiple inputs, especially values right at the boundary of each condition.</p>
-    <div class="lc-h3 lc-h3--yellow">Learning Objectives</div>
-    <ul class="lc-objectives">
-      <li>Use a simple if statement to run code only when a condition is true</li>
-      <li>Use if-else to handle two possible outcomes</li>
-      <li>Compare strings to determine alphabetical order</li>
-      <li>Use nested if statements to check multiple conditions in sequence</li>
-      <li>Use if-elif-else to evaluate a series of grade thresholds</li>
-      <li>Combine conditions with the and and or logical operators</li>
-    </ul>
-    <div class="lc-h3 lc-h3--yellow">Key Concepts</div>
-    <p>Chapter 3 covers the if statement, if-else, nested decision structures, if-elif-else, comparison operators (&gt;, &lt;, &gt;=, &lt;=, ==, !=), and logical operators (and, or, not).</p>
-    <div class="lc-h3 lc-h3--yellow">Textbook Reference</div>
-    <p>Starting Out with Python, 6th Edition by Tony Gaddis, Chapter 3: Decision Structures and Boolean Logic</p>
-    <div class="lc-h3 lc-h3--yellow">Program Requirements</div>
-    <ul>
-      <li>Each program is saved as its own individual .py file</li>
-      <li>Each file uses the exact filename listed in the instructions</li>
-      <li>Each program runs without syntax errors</li>
-      <li>Output matches what is shown in the textbook</li>
-    </ul>
-    <div class="lc-h3 lc-h3--yellow">Filename</div>
-    <p>This chapter uses 8 individual files. Submit all 8 files together in your final CodeGrade submission.</p>
-  </div>
+  <a class="sx-newtab" id="sx-newtab" href="#" target="_blank" rel="noopener" hidden>Open in new tab &#8599;</a>
 </div>
-<div class="lc-card lc-card--orange">
-
-  <div class="lc-topper">
-    <div class="lc-topper-title">Time Guide</div>
-    <div class="lc-sub-banner">Plan Your Session &nbsp;&bull;&nbsp; 75–90 Minutes</div>
-  </div>
-
-  <div class="lc-panel">
-
-    <div class="lc-table-wrap">
-      <table class="lc-table">
-        <thead>
-          <tr>
-            <th>Checkpoint</th>
-            <th>Time</th>
-            <th>Task</th>
-          </tr>
-        </thead>
-        <tbody>
-      <tr>
-        <td><strong>test_average.py</strong></td>
-        <td>10 min</td>
-        <td>Simple if statement with named constant</td>
-      </tr>
-      <tr>
-        <td><strong>auto_repair_payroll.py</strong></td>
-        <td>15 min</td>
-        <td>if-else with overtime calculation</td>
-      </tr>
-      <tr>
-        <td><strong>password.py</strong></td>
-        <td>5 min</td>
-        <td>String comparison with if-else</td>
-      </tr>
-      <tr>
-        <td><strong>sort_names.py</strong></td>
-        <td>10 min</td>
-        <td>Alphabetical string comparison</td>
-      </tr>
-      <tr>
-        <td><strong>loan_qualifier.py</strong></td>
-        <td>15 min</td>
-        <td>Nested if statements with specific error messages</td>
-      </tr>
-      <tr>
-        <td><strong>grader.py</strong></td>
-        <td>10 min</td>
-        <td>Nested if-else for letter grade determination</td>
-      </tr>
-      <tr>
-        <td><strong>loan_qualifier2.py</strong></td>
-        <td>10 min</td>
-        <td>Logical and operator</td>
-      </tr>
-      <tr>
-        <td><strong>loan_qualifier3.py</strong></td>
-        <td>5 min</td>
-        <td>Logical or operator</td>
-      </tr>
-      <tr class="lc-table__total">
-        <td colspan="2"><strong>Total Estimated Time</strong></td>
-        <td><strong>75–90 Minutes</strong></td>
-      </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<main class="sx-main lc-wrapper"><section class="sx-panel" id="p-t1-start" data-tab="t1-start" hidden><div class="lc-card lc-card--blue">
+<div class="lc-topper">
+<table style="width: 100%; border-collapse: collapse;">
+<tr>
+<td style="width: 1%; white-space: nowrap; vertical-align: bottom; padding: 0;">
+<div class="lc-lab-badge">
+<div class="lc-lab-badge__word">BOOKEX</div>
+<div class="lc-lab-badge__num">3</div>
 </div>
-<div class="lc-card lc-card--green">
-  <div class="lc-topper">
-    <div class="lc-topper-title">Programs</div>
-    <div class="lc-sub-banner">8 Programs</div>
-  </div>
-  <div class="lc-panel">
-    <div class="lc-cp-row">
-      <div class="lc-cp-badge">
-        <div class="lc-cp-badge__word">Checkpoint</div>
-        <div class="lc-cp-badge__num">1</div>
-      </div>
-      <div class="lc-cp-content">
-        <div class="lc-cp-title">Program 3-1: test_average.py</div>
-      </div>
-    </div>
-    <div class="lc-cp-body">
-    <div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
-    <p>A program that collects three test scores, calculates the average, and uses a simple if statement to print a congratulations message only when the average meets or exceeds a named constant HIGH_SCORE. If the condition is false, nothing extra happens.</p>
-    <div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
-    <ol>
-      <li>Open your textbook to Program 3-1.</li>
-      <li>Create a new file named test_average.py.</li>
-      <li>Type the program exactly as shown, including the HIGH_SCORE constant.</li>
-      <li>Run it once with scores that average below 95. Confirm no congratulations appear.</li>
-      <li>Run it again with scores that average at or above 95. Confirm the message appears.</li>
-    </ol>
-    <div class="lc-callout lc-callout--tip">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 4 C10 4 6 8 6 13 C6 17 9 20 11 22 L11 24 L19 24 L19 22
-                 C21 20 24 17 24 13 C24 8 20 4 15 4 Z"
-              stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-        <line x1="11" y1="26" x2="19" y2="26" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="15" y1="8" x2="15" y2="16" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="15" cy="19" r="1.5" fill="#000"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">Test Both Paths</div>
-        <div class="lc-callout__body">
-        <p>Any time you write an if statement, test it at least twice: once where the condition is true and once where it is false. Testing only one path is how bugs hide until a grader finds them.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-    <hr class="lc-cp-sep">
-    <div class="lc-cp-row">
-      <div class="lc-cp-badge">
-        <div class="lc-cp-badge__word">Checkpoint</div>
-        <div class="lc-cp-badge__num">2</div>
-      </div>
-      <div class="lc-cp-content">
-        <div class="lc-cp-title">Program 3-2: auto_repair_payroll.py</div>
-      </div>
-    </div>
-    <div class="lc-cp-body">
-    <div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
-    <p>A payroll program that calculates gross pay differently depending on whether an employee worked overtime. If hours exceed BASE_HOURS (40), overtime pay is calculated at 1.5x the hourly rate. Otherwise, gross pay is simply hours times the pay rate.</p>
-    <div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
-    <ol>
-      <li>Open your textbook to Program 3-2.</li>
-      <li>Create a new file named auto_repair_payroll.py.</li>
-      <li>Type the code exactly, including the BASE_HOURS and OT_MULTIPLIER constants.</li>
-      <li>Run it with 40 hours to confirm straight pay.</li>
-      <li>Run it again with 45 hours to confirm overtime pay is calculated correctly.</li>
-    </ol>
-    <div class="lc-callout lc-callout--pitfall">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 4 L27 25 L3 25 Z" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-        <line x1="15" y1="12" x2="15" y2="19" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="15" cy="22.5" r="1.5" fill="#000"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">Both Branches Must Calculate gross_pay</div>
-        <div class="lc-callout__body">
-        <p>The print statement after the if-else uses gross_pay. If one branch of your if-else does not assign a value to gross_pay, Python will raise a NameError when it tries to print it.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-    <hr class="lc-cp-sep">
-    <div class="lc-cp-row">
-      <div class="lc-cp-badge">
-        <div class="lc-cp-badge__word">Checkpoint</div>
-        <div class="lc-cp-badge__num">3</div>
-      </div>
-      <div class="lc-cp-content">
-        <div class="lc-cp-title">Program 3-3: password.py</div>
-      </div>
-    </div>
-    <div class="lc-cp-body">
-    <div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
-    <p>A simple login program that compares the user's input to a hardcoded password string using the == operator. If the strings match exactly, access is granted. If not, access is denied. Short program, but it introduces the critical difference between = (assignment) and == (comparison).</p>
-    <div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
-    <ol>
-      <li>Open your textbook to Program 3-3.</li>
-      <li>Create a new file named password.py.</li>
-      <li>Type the code exactly as shown.</li>
-      <li>Run it with the correct password and confirm access is granted.</li>
-      <li>Run it with the wrong password (or wrong capitalization) and confirm denial.</li>
-    </ol>
-    <div class="lc-callout lc-callout--warning">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="5" width="20" height="20" rx="3"
-              stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-        <line x1="15" y1="10" x2="15" y2="17" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="15" cy="21" r="1.5" fill="#000"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">String Comparison Is Case-Sensitive</div>
-        <div class="lc-callout__body">
-        <p>'Prospero' and 'prospero' are not equal. If the textbook uses lowercase, your check must match exactly. This is the same behavior CodeGrade uses when comparing your output.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-    <hr class="lc-cp-sep">
-    <div class="lc-cp-row">
-      <div class="lc-cp-badge">
-        <div class="lc-cp-badge__word">Checkpoint</div>
-        <div class="lc-cp-badge__num">4</div>
-      </div>
-      <div class="lc-cp-content">
-        <div class="lc-cp-title">Program 3-4: sort_names.py</div>
-      </div>
-    </div>
-    <div class="lc-cp-body">
-    <div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
-    <p>A program that collects two names from the user (last name first) and prints them in alphabetical order. It uses the < operator to compare the two strings and determine which comes first.</p>
-    <div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
-    <ol>
-      <li>Open your textbook to Program 3-4.</li>
-      <li>Create a new file named sort_names.py.</li>
-      <li>Type the code exactly as shown.</li>
-      <li>Run it and enter two names in the opposite of alphabetical order.</li>
-      <li>Confirm the output prints them in alphabetical order.</li>
-    </ol>
-    <div class="lc-callout lc-callout--info">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="15" cy="15" r="11" stroke="#000" stroke-width="2.5"/>
-        <line x1="15" y1="13" x2="15" y2="21" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="15" cy="9.5" r="1.5" fill="#000"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">Python Compares Strings Character by Character</div>
-        <div class="lc-callout__body">
-        <p>Python uses Unicode values to compare strings. Uppercase letters have lower values than lowercase, so 'Smith' would sort before 'anderson' in a raw comparison. For consistent results, input last-name-first as the book shows.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-    <hr class="lc-cp-sep">
-    <div class="lc-cp-row">
-      <div class="lc-cp-badge">
-        <div class="lc-cp-badge__word">Checkpoint</div>
-        <div class="lc-cp-badge__num">5</div>
-      </div>
-      <div class="lc-cp-content">
-        <div class="lc-cp-title">Program 3-5: loan_qualifier.py</div>
-      </div>
-    </div>
-    <div class="lc-cp-body">
-    <div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
-    <p>A loan eligibility program that checks two requirements using nested if statements, a minimum salary and a minimum number of years on the job. If the salary check fails, you get a salary-specific message. If salary passes but years fail, you get a years-specific message. Specific feedback for each failure is the point.</p>
-    <div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
-    <ol>
-      <li>Open your textbook to Program 3-5.</li>
-      <li>Create a new file named loan_qualifier.py.</li>
-      <li>Type the code exactly, including the MIN_SALARY and MIN_YEARS constants.</li>
-      <li>Test with salary too low: confirm the salary message appears.</li>
-      <li>Test with salary OK but years too low: confirm the years message appears.</li>
-      <li>Test with both requirements met: confirm approval.</li>
-    </ol>
-    <div class="lc-callout lc-callout--tip">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 4 C10 4 6 8 6 13 C6 17 9 20 11 22 L11 24 L19 24 L19 22
-                 C21 20 24 17 24 13 C24 8 20 4 15 4 Z"
-              stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-        <line x1="11" y1="26" x2="19" y2="26" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="15" y1="8" x2="15" y2="16" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="15" cy="19" r="1.5" fill="#000"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">Three Test Cases Required</div>
-        <div class="lc-callout__body">
-        <p>This program has three possible outcomes. You need at least three test runs to verify all paths work: fail salary, pass salary but fail years, and pass both.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-    <hr class="lc-cp-sep">
-    <div class="lc-cp-row">
-      <div class="lc-cp-badge">
-        <div class="lc-cp-badge__word">Checkpoint</div>
-        <div class="lc-cp-badge__num">6</div>
-      </div>
-      <div class="lc-cp-content">
-        <div class="lc-cp-title">Program 3-6: grader.py</div>
-      </div>
-    </div>
-    <div class="lc-cp-body">
-    <div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
-    <p>A grade calculator that takes a numeric score and returns the corresponding letter grade (A through F) using nested if-else statements. Each else branch contains another if, creating a chain that evaluates thresholds in order from highest to lowest.</p>
-    <div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
-    <ol>
-      <li>Open your textbook to Program 3-6.</li>
-      <li>Create a new file named grader.py.</li>
-      <li>Type the nested if-else structure exactly as shown. Indentation is critical here.</li>
-      <li>Run it with scores of 95, 85, 75, 65, and 55 to verify all five branches.</li>
-    </ol>
-    <div class="lc-callout lc-callout--pitfall">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 4 L27 25 L3 25 Z" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-        <line x1="15" y1="12" x2="15" y2="19" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="15" cy="22.5" r="1.5" fill="#000"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">Indentation Errors Are the #1 Mistake Here</div>
-        <div class="lc-callout__body">
-        <p>Each nested level adds 4 more spaces. If your indentation is off by even one space, Python will raise an IndentationError or execute the wrong branch. Count your spaces carefully.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-    <hr class="lc-cp-sep">
-    <div class="lc-cp-row">
-      <div class="lc-cp-badge">
-        <div class="lc-cp-badge__word">Checkpoint</div>
-        <div class="lc-cp-badge__num">7</div>
-      </div>
-      <div class="lc-cp-content">
-        <div class="lc-cp-title">Program 3-7: loan_qualifier2.py</div>
-      </div>
-    </div>
-    <div class="lc-cp-body">
-    <div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
-    <p>The same loan qualifier scenario as Checkpoint 5, but rewritten to use a single if statement with the and operator instead of nested ifs. If both conditions are true, the loan is approved. If either fails, it is denied. Notice how much simpler the code looks when and replaces nesting.</p>
-    <div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
-    <ol>
-      <li>Open your textbook to Program 3-7.</li>
-      <li>Create a new file named loan_qualifier2.py.</li>
-      <li>Type the code, noting the single if with and.</li>
-      <li>Run it with three test cases: fail salary only, fail years only, and pass both.</li>
-      <li>Note that this version gives a generic denial message rather than a specific one.</li>
-    </ol>
-    <div class="lc-callout lc-callout--info">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="15" cy="15" r="11" stroke="#000" stroke-width="2.5"/>
-        <line x1="15" y1="13" x2="15" y2="21" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="15" cy="9.5" r="1.5" fill="#000"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">and Requires ALL Conditions to Be True</div>
-        <div class="lc-callout__body">
-        <p>With and, if even one condition is false, the entire expression is false. Compare this to loan_qualifier.py: same logic, but and is cleaner when you don't need to know which condition failed.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-    <hr class="lc-cp-sep">
-    <div class="lc-cp-row">
-      <div class="lc-cp-badge">
-        <div class="lc-cp-badge__word">Checkpoint</div>
-        <div class="lc-cp-badge__num">8</div>
-      </div>
-      <div class="lc-cp-content">
-        <div class="lc-cp-title">Program 3-8: loan_qualifier3.py</div>
-      </div>
-    </div>
-    <div class="lc-cp-body">
-    <div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
-    <p>The same loan scenario one more time, now using or. The loan is approved if the applicant meets either the salary requirement OR the years requirement. Not necessarily both. This is a deliberately more lenient version of the qualifier, designed to show how or differs from and.</p>
-    <div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
-    <ol>
-      <li>Open your textbook to Program 3-8.</li>
-      <li>Create a new file named loan_qualifier3.py.</li>
-      <li>Type the code, noting the switch from and to or.</li>
-      <li>Run it: meet only salary: should approve. Meet only years, should approve. Meet neither, should deny.</li>
-    </ol>
-    <div class="lc-callout lc-callout--tip">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 4 C10 4 6 8 6 13 C6 17 9 20 11 22 L11 24 L19 24 L19 22
-                 C21 20 24 17 24 13 C24 8 20 4 15 4 Z"
-              stroke="#000" stroke-width="2.5" stroke-linejoin="round"/>
-        <line x1="11" y1="26" x2="19" y2="26" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="15" y1="8" x2="15" y2="16" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="15" cy="19" r="1.5" fill="#000"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">or Requires Only ONE Condition to Be True</div>
-        <div class="lc-callout__body">
-        <p>With or, the expression is true if at least one condition is true. It is only false when ALL conditions are false. Run the same three test cases you used for loan_qualifier2.py and compare the results.</p>
-        </div>
-      </div>
-    </div>
-    </div>
-  </div>
+</td>
+<td style="vertical-align: bottom; padding: 0 0 0 16px;">
+<div class="lc-topper-title">Decision Structures and Boolean Logic</div>
+</td>
+<td style="width: 1%; white-space: nowrap; vertical-align: bottom; padding: 0 0 0 16px; text-align: right;">
+<img alt="Bat City Collective" src="../../branding/BatCity-logo-3D.png" style="height: 120px; width: auto; display: block;"/>
+</td>
+</tr>
+<tr><td colspan="3" style="padding: 10px 0 0 0;"><div class="lc-sub-banner">Chapter 3  •  8 Programs</div></td></tr>
+</table>
 </div>
-<div class="lc-card lc-card--red">
-
-  <div class="lc-topper">
-    <div class="lc-topper-title">Final Checklist</div>
-    <div class="lc-sub-banner">Check It Before You Wreck It</div>
-  </div>
-
-  <div class="lc-panel">
-
-    <div class="lc-h3 lc-h3--yellow">Before You Submit</div>
-    <ul class="lc-checklist">
-      <li class="lc-checklist-item">
-        <span class="lc-checklist__box"></span>
-        <span class="lc-checklist__label">test_average.py runs and output matches the book</span>
-      </li>
-      <li class="lc-checklist-item">
-        <span class="lc-checklist__box"></span>
-        <span class="lc-checklist__label">auto_repair_payroll.py runs and output matches the book</span>
-      </li>
-      <li class="lc-checklist-item">
-        <span class="lc-checklist__box"></span>
-        <span class="lc-checklist__label">password.py runs and output matches the book</span>
-      </li>
-      <li class="lc-checklist-item">
-        <span class="lc-checklist__box"></span>
-        <span class="lc-checklist__label">sort_names.py runs and output matches the book</span>
-      </li>
-      <li class="lc-checklist-item">
-        <span class="lc-checklist__box"></span>
-        <span class="lc-checklist__label">loan_qualifier.py runs and output matches the book</span>
-      </li>
-      <li class="lc-checklist-item">
-        <span class="lc-checklist__box"></span>
-        <span class="lc-checklist__label">grader.py runs and output matches the book</span>
-      </li>
-      <li class="lc-checklist-item">
-        <span class="lc-checklist__box"></span>
-        <span class="lc-checklist__label">loan_qualifier2.py runs and output matches the book</span>
-      </li>
-      <li class="lc-checklist-item">
-        <span class="lc-checklist__box"></span>
-        <span class="lc-checklist__label">loan_qualifier3.py runs and output matches the book</span>
-      </li>
-    </ul>
-    <div class="lc-callout lc-callout--info">
-      <div class="lc-callout__icon">
-        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="15" cy="15" r="11" stroke="#000" stroke-width="2.5"/>
-        <line x1="15" y1="15" x2="15" y2="9" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="15" y1="15" x2="19" y2="17" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-      </div>
-      <div class="lc-callout__bubble">
-        <div class="lc-callout__title">All Due Times Are 11:59 p.m. US Central Time</div>
-        <div class="lc-callout__body">
-          <p>ProgEx and Lab deadlines are <strong>11:59 p.m. US Central Time</strong> (the home time zone of UT San Antonio) on their due date, no matter where you are located. Module exams open Sunday and close the following Tuesday at the same 11:59 p.m. US Central Time. Canvas enforces this cutoff automatically, so submit early to be safe.</p>
-        </div>
-      </div>
-    </div>
-    <div class="lc-h3 lc-h3--yellow">Scope Reminder</div>
-    <p>These are Chapter 3 BookEx exercises. You are typing Gaddis programs exactly as written. No loops, functions, or techniques from later chapters are needed or expected.</p>
-    <div class="lc-h3 lc-h3--yellow">Permitted Techniques</div>
-    <div class="lc-permitted">
-      <p class="lc-permitted__chapters"><strong>Chapters in scope:</strong> 2–3</p>
-      <ul class="lc-permitted__list">
-      <li>if, if-else, nested if-else, if-elif-else</li>
-      <li>Comparison operators: >, <, >=, <=, ==, !=</li>
-      <li>Logical operators: and, or, not</li>
-      <li>Named constants (ALL_CAPS variables)</li>
-      <li>All Chapter 2 techniques: variables, input(), arithmetic, f-strings</li>
-      </ul>
-    <p class="lc-permitted__not-permitted"><strong>Not permitted:</strong> loops, functions, lists: anything from chapters not yet covered</p>
-    </div>
-    <div class="lc-h3 lc-h3--yellow">Academic Integrity</div>
-    <p>All submitted code must be your own work. You may use your textbook, class notes, the BookEx reference guides, and course-provided resources. Do not share code with other students or submit AI-generated solutions as your own. If you are unsure whether a resource is permitted, ask first.</p>
-  </div>
+<div class="lc-panel">
+<p>Work through each Gaddis program in order. Chapter 3 is where Python starts making decisions. Type every program by hand and test each one with multiple inputs, especially values right at the boundary of each condition.</p>
+<div class="lc-h3 lc-h3--yellow">Learning Objectives</div>
+<ul class="lc-objectives">
+<li>Use a simple if statement to run code only when a condition is true</li>
+<li>Use if-else to handle two possible outcomes</li>
+<li>Compare strings to determine alphabetical order</li>
+<li>Use nested if statements to check multiple conditions in sequence</li>
+<li>Use if-elif-else to evaluate a series of grade thresholds</li>
+<li>Combine conditions with the and and or logical operators</li>
+</ul>
+<div class="lc-h3 lc-h3--yellow">Key Concepts</div>
+<p>Chapter 3 covers the if statement, if-else, nested decision structures, if-elif-else, comparison operators (&gt;, &lt;, &gt;=, &lt;=, ==, !=), and logical operators (and, or, not).</p>
+<div class="lc-h3 lc-h3--yellow">Textbook Reference</div>
+<p>Starting Out with Python, 6th Edition by Tony Gaddis, Chapter 3: Decision Structures and Boolean Logic</p>
+<div class="lc-h3 lc-h3--yellow">Program Requirements</div>
+<ul>
+<li>Each program is saved as its own individual .py file</li>
+<li>Each file uses the exact filename listed in the instructions</li>
+<li>Each program runs without syntax errors</li>
+<li>Output matches what is shown in the textbook</li>
+</ul>
+<div class="lc-h3 lc-h3--yellow">Filename</div>
+<p>This chapter uses 8 individual files. Submit all 8 files together in your final CodeGrade submission.</p>
+<div class="sx-botnav"><a class="sx-next" data-tab="t2-time-guide" href="#t2-time-guide">Next: Time Guide →</a></div></div>
+</div></section><section class="sx-panel" id="p-t2-time-guide" data-tab="t2-time-guide" hidden><div class="lc-card lc-card--orange">
+<div class="lc-topper">
+<div class="lc-topper-title">Time Guide</div>
+<div class="lc-sub-banner">Plan Your Session  •  75–90 Minutes</div>
 </div>
-<div class="lc-card lc-card--purple">
-
-  <div class="lc-topper">
-    <div class="lc-topper-title">Need Help?</div>
-    <div class="lc-sub-banner">Look No Further!</div>
-  </div>
-
-  <div class="lc-panel">
-
-    <div class="lc-h3 lc-h3--yellow">If You Get Stuck</div>
-    <ul>
-      <li>Re-read the checkpoint and compare your code to the book line by line. Indentation errors are the most common culprit in Chapter 3</li>
-      <li>Run the program with multiple test values to exercise all branches, not just one</li>
-      <li>Submit to CodeGrade early. It shows exactly which test cases pass and which fail</li>
-      <li>Post in the course Discord if you are stuck after two attempts (describe the error, do not post your code)</li>
-      <li>Come to Tuesday office hours if you are still stuck</li>
-    </ul>
-    <div class="lc-h3 lc-h3--yellow">Contact &amp; Resources</div>
-    <div class="lc-contact-grid">
-      <div class="lc-contact-card">
-        <div class="lc-contact-card__label">Course Discord</div>
-        <div class="lc-contact-card__value">Post in <strong>#module-1-help</strong>. Fastest response, and classmates and the instructor both monitor it</div>
-      </div>
-      <div class="lc-contact-card">
-        <div class="lc-contact-card__label">Book a 1-on-1</div>
-        <div class="lc-contact-card__value">In person or online, 15 to 60 minutes<br>
-          <a href="https://calendly.com/john-newsom-utsa" target="_blank">Book via Calendly</a>
-        </div>
-      </div>
-      <div class="lc-contact-card">
-        <div class="lc-contact-card__label">Tuesday Office Hours</div>
-        <div class="lc-contact-card__value">Tuesdays at 6:00 PM Central, on Zoom. Drop-in for general questions, not 1-on-1. I open it up at 6:00 and shut it down at 6:05 if nobody shows.<br>
-          <a href="https://utsa.zoom.us/j/96542097913" target="_blank">Join Zoom</a>
-        </div>
-      </div>
-      <div class="lc-contact-card">
-        <div class="lc-contact-card__label">Email</div>
-        <div class="lc-contact-card__value">
-          <a href="mailto:john.newsom@utsa.edu">john.newsom@utsa.edu</a><br>
+<div class="lc-panel"><a class="sx-back" data-tab="t1-start" href="#t1-start">← Back: Start</a>
+<div class="lc-table-wrap">
+<table class="lc-table">
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Time</th>
+<th>Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>test_average.py</strong></td>
+<td>10 min</td>
+<td>Simple if statement with named constant</td>
+</tr>
+<tr>
+<td><strong>auto_repair_payroll.py</strong></td>
+<td>15 min</td>
+<td>if-else with overtime calculation</td>
+</tr>
+<tr>
+<td><strong>password.py</strong></td>
+<td>5 min</td>
+<td>String comparison with if-else</td>
+</tr>
+<tr>
+<td><strong>sort_names.py</strong></td>
+<td>10 min</td>
+<td>Alphabetical string comparison</td>
+</tr>
+<tr>
+<td><strong>loan_qualifier.py</strong></td>
+<td>15 min</td>
+<td>Nested if statements with specific error messages</td>
+</tr>
+<tr>
+<td><strong>grader.py</strong></td>
+<td>10 min</td>
+<td>Nested if-else for letter grade determination</td>
+</tr>
+<tr>
+<td><strong>loan_qualifier2.py</strong></td>
+<td>10 min</td>
+<td>Logical and operator</td>
+</tr>
+<tr>
+<td><strong>loan_qualifier3.py</strong></td>
+<td>5 min</td>
+<td>Logical or operator</td>
+</tr>
+<tr class="lc-table__total">
+<td colspan="2"><strong>Total Estimated Time</strong></td>
+<td><strong>75–90 Minutes</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sx-botnav"><a class="sx-next" data-tab="t3-programs" href="#t3-programs">Next: Programs →</a></div></div>
+</div></section><section class="sx-panel" id="p-t3-programs" data-tab="t3-programs" hidden><div class="lc-card lc-card--green">
+<div class="lc-topper">
+<div class="lc-topper-title">Programs</div>
+<div class="lc-sub-banner">8 Programs</div>
+</div>
+<div class="lc-panel"><a class="sx-back" data-tab="t2-time-guide" href="#t2-time-guide">← Back: Time Guide</a>
+<div class="lc-cp-row">
+<div class="lc-cp-badge">
+<div class="lc-cp-badge__word">Checkpoint</div>
+<div class="lc-cp-badge__num">1</div>
+</div>
+<div class="lc-cp-content">
+<div class="lc-cp-title">Program 3-1: test_average.py</div>
+</div>
+</div>
+<div class="lc-cp-body">
+<div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
+<p>A program that collects three test scores, calculates the average, and uses a simple if statement to print a congratulations message only when the average meets or exceeds a named constant HIGH_SCORE. If the condition is false, nothing extra happens.</p>
+<div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
+<ol>
+<li>Open your textbook to Program 3-1.</li>
+<li>Create a new file named test_average.py.</li>
+<li>Type the program exactly as shown, including the HIGH_SCORE constant.</li>
+<li>Run it once with scores that average below 95. Confirm no congratulations appear.</li>
+<li>Run it again with scores that average at or above 95. Confirm the message appears.</li>
+</ol>
+<div class="lc-callout lc-callout--tip">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 4 C10 4 6 8 6 13 C6 17 9 20 11 22 L11 24 L19 24 L19 22
+                 C21 20 24 17 24 13 C24 8 20 4 15 4 Z" stroke="#000" stroke-linejoin="round" stroke-width="2.5"></path>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="11" x2="19" y1="26" y2="26"></line>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="8" y2="16"></line>
+<circle cx="15" cy="19" fill="#000" r="1.5"></circle>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">Test Both Paths</div>
+<div class="lc-callout__body">
+<p>Any time you write an if statement, test it at least twice: once where the condition is true and once where it is false. Testing only one path is how bugs hide until a grader finds them.</p>
+</div>
+</div>
+</div>
+</div>
+<hr class="lc-cp-sep"/>
+<div class="lc-cp-row">
+<div class="lc-cp-badge">
+<div class="lc-cp-badge__word">Checkpoint</div>
+<div class="lc-cp-badge__num">2</div>
+</div>
+<div class="lc-cp-content">
+<div class="lc-cp-title">Program 3-2: auto_repair_payroll.py</div>
+</div>
+</div>
+<div class="lc-cp-body">
+<div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
+<p>A payroll program that calculates gross pay differently depending on whether an employee worked overtime. If hours exceed BASE_HOURS (40), overtime pay is calculated at 1.5x the hourly rate. Otherwise, gross pay is simply hours times the pay rate.</p>
+<div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
+<ol>
+<li>Open your textbook to Program 3-2.</li>
+<li>Create a new file named auto_repair_payroll.py.</li>
+<li>Type the code exactly, including the BASE_HOURS and OT_MULTIPLIER constants.</li>
+<li>Run it with 40 hours to confirm straight pay.</li>
+<li>Run it again with 45 hours to confirm overtime pay is calculated correctly.</li>
+</ol>
+<div class="lc-callout lc-callout--pitfall">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 4 L27 25 L3 25 Z" stroke="#000" stroke-linejoin="round" stroke-width="2.5"></path>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="12" y2="19"></line>
+<circle cx="15" cy="22.5" fill="#000" r="1.5"></circle>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">Both Branches Must Calculate gross_pay</div>
+<div class="lc-callout__body">
+<p>The print statement after the if-else uses gross_pay. If one branch of your if-else does not assign a value to gross_pay, Python will raise a NameError when it tries to print it.</p>
+</div>
+</div>
+</div>
+</div>
+<hr class="lc-cp-sep"/>
+<div class="lc-cp-row">
+<div class="lc-cp-badge">
+<div class="lc-cp-badge__word">Checkpoint</div>
+<div class="lc-cp-badge__num">3</div>
+</div>
+<div class="lc-cp-content">
+<div class="lc-cp-title">Program 3-3: password.py</div>
+</div>
+</div>
+<div class="lc-cp-body">
+<div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
+<p>A simple login program that compares the user's input to a hardcoded password string using the == operator. If the strings match exactly, access is granted. If not, access is denied. Short program, but it introduces the critical difference between = (assignment) and == (comparison).</p>
+<div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
+<ol>
+<li>Open your textbook to Program 3-3.</li>
+<li>Create a new file named password.py.</li>
+<li>Type the code exactly as shown.</li>
+<li>Run it with the correct password and confirm access is granted.</li>
+<li>Run it with the wrong password (or wrong capitalization) and confirm denial.</li>
+</ol>
+<div class="lc-callout lc-callout--warning">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<rect height="20" rx="3" stroke="#000" stroke-linejoin="round" stroke-width="2.5" width="20" x="5" y="5"></rect>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="10" y2="17"></line>
+<circle cx="15" cy="21" fill="#000" r="1.5"></circle>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">String Comparison Is Case-Sensitive</div>
+<div class="lc-callout__body">
+<p>'Prospero' and 'prospero' are not equal. If the textbook uses lowercase, your check must match exactly. This is the same behavior CodeGrade uses when comparing your output.</p>
+</div>
+</div>
+</div>
+</div>
+<hr class="lc-cp-sep"/>
+<div class="lc-cp-row">
+<div class="lc-cp-badge">
+<div class="lc-cp-badge__word">Checkpoint</div>
+<div class="lc-cp-badge__num">4</div>
+</div>
+<div class="lc-cp-content">
+<div class="lc-cp-title">Program 3-4: sort_names.py</div>
+</div>
+</div>
+<div class="lc-cp-body">
+<div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
+<p>A program that collects two names from the user (last name first) and prints them in alphabetical order. It uses the &lt; operator to compare the two strings and determine which comes first.</p>
+<div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
+<ol>
+<li>Open your textbook to Program 3-4.</li>
+<li>Create a new file named sort_names.py.</li>
+<li>Type the code exactly as shown.</li>
+<li>Run it and enter two names in the opposite of alphabetical order.</li>
+<li>Confirm the output prints them in alphabetical order.</li>
+</ol>
+<div class="lc-callout lc-callout--info">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<circle cx="15" cy="15" r="11" stroke="#000" stroke-width="2.5"></circle>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="13" y2="21"></line>
+<circle cx="15" cy="9.5" fill="#000" r="1.5"></circle>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">Python Compares Strings Character by Character</div>
+<div class="lc-callout__body">
+<p>Python uses Unicode values to compare strings. Uppercase letters have lower values than lowercase, so 'Smith' would sort before 'anderson' in a raw comparison. For consistent results, input last-name-first as the book shows.</p>
+</div>
+</div>
+</div>
+</div>
+<hr class="lc-cp-sep"/>
+<div class="lc-cp-row">
+<div class="lc-cp-badge">
+<div class="lc-cp-badge__word">Checkpoint</div>
+<div class="lc-cp-badge__num">5</div>
+</div>
+<div class="lc-cp-content">
+<div class="lc-cp-title">Program 3-5: loan_qualifier.py</div>
+</div>
+</div>
+<div class="lc-cp-body">
+<div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
+<p>A loan eligibility program that checks two requirements using nested if statements, a minimum salary and a minimum number of years on the job. If the salary check fails, you get a salary-specific message. If salary passes but years fail, you get a years-specific message. Specific feedback for each failure is the point.</p>
+<div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
+<ol>
+<li>Open your textbook to Program 3-5.</li>
+<li>Create a new file named loan_qualifier.py.</li>
+<li>Type the code exactly, including the MIN_SALARY and MIN_YEARS constants.</li>
+<li>Test with salary too low: confirm the salary message appears.</li>
+<li>Test with salary OK but years too low: confirm the years message appears.</li>
+<li>Test with both requirements met: confirm approval.</li>
+</ol>
+<div class="lc-callout lc-callout--tip">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 4 C10 4 6 8 6 13 C6 17 9 20 11 22 L11 24 L19 24 L19 22
+                 C21 20 24 17 24 13 C24 8 20 4 15 4 Z" stroke="#000" stroke-linejoin="round" stroke-width="2.5"></path>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="11" x2="19" y1="26" y2="26"></line>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="8" y2="16"></line>
+<circle cx="15" cy="19" fill="#000" r="1.5"></circle>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">Three Test Cases Required</div>
+<div class="lc-callout__body">
+<p>This program has three possible outcomes. You need at least three test runs to verify all paths work: fail salary, pass salary but fail years, and pass both.</p>
+</div>
+</div>
+</div>
+</div>
+<hr class="lc-cp-sep"/>
+<div class="lc-cp-row">
+<div class="lc-cp-badge">
+<div class="lc-cp-badge__word">Checkpoint</div>
+<div class="lc-cp-badge__num">6</div>
+</div>
+<div class="lc-cp-content">
+<div class="lc-cp-title">Program 3-6: grader.py</div>
+</div>
+</div>
+<div class="lc-cp-body">
+<div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
+<p>A grade calculator that takes a numeric score and returns the corresponding letter grade (A through F) using nested if-else statements. Each else branch contains another if, creating a chain that evaluates thresholds in order from highest to lowest.</p>
+<div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
+<ol>
+<li>Open your textbook to Program 3-6.</li>
+<li>Create a new file named grader.py.</li>
+<li>Type the nested if-else structure exactly as shown. Indentation is critical here.</li>
+<li>Run it with scores of 95, 85, 75, 65, and 55 to verify all five branches.</li>
+</ol>
+<div class="lc-callout lc-callout--pitfall">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 4 L27 25 L3 25 Z" stroke="#000" stroke-linejoin="round" stroke-width="2.5"></path>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="12" y2="19"></line>
+<circle cx="15" cy="22.5" fill="#000" r="1.5"></circle>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">Indentation Errors Are the #1 Mistake Here</div>
+<div class="lc-callout__body">
+<p>Each nested level adds 4 more spaces. If your indentation is off by even one space, Python will raise an IndentationError or execute the wrong branch. Count your spaces carefully.</p>
+</div>
+</div>
+</div>
+</div>
+<hr class="lc-cp-sep"/>
+<div class="lc-cp-row">
+<div class="lc-cp-badge">
+<div class="lc-cp-badge__word">Checkpoint</div>
+<div class="lc-cp-badge__num">7</div>
+</div>
+<div class="lc-cp-content">
+<div class="lc-cp-title">Program 3-7: loan_qualifier2.py</div>
+</div>
+</div>
+<div class="lc-cp-body">
+<div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
+<p>The same loan qualifier scenario as Checkpoint 5, but rewritten to use a single if statement with the and operator instead of nested ifs. If both conditions are true, the loan is approved. If either fails, it is denied. Notice how much simpler the code looks when and replaces nesting.</p>
+<div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
+<ol>
+<li>Open your textbook to Program 3-7.</li>
+<li>Create a new file named loan_qualifier2.py.</li>
+<li>Type the code, noting the single if with and.</li>
+<li>Run it with three test cases: fail salary only, fail years only, and pass both.</li>
+<li>Note that this version gives a generic denial message rather than a specific one.</li>
+</ol>
+<div class="lc-callout lc-callout--info">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<circle cx="15" cy="15" r="11" stroke="#000" stroke-width="2.5"></circle>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="13" y2="21"></line>
+<circle cx="15" cy="9.5" fill="#000" r="1.5"></circle>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">and Requires ALL Conditions to Be True</div>
+<div class="lc-callout__body">
+<p>With and, if even one condition is false, the entire expression is false. Compare this to loan_qualifier.py: same logic, but and is cleaner when you don't need to know which condition failed.</p>
+</div>
+</div>
+</div>
+</div>
+<hr class="lc-cp-sep"/>
+<div class="lc-cp-row">
+<div class="lc-cp-badge">
+<div class="lc-cp-badge__word">Checkpoint</div>
+<div class="lc-cp-badge__num">8</div>
+</div>
+<div class="lc-cp-content">
+<div class="lc-cp-title">Program 3-8: loan_qualifier3.py</div>
+</div>
+</div>
+<div class="lc-cp-body">
+<div class="lc-h3 lc-h3--yellow">What You'Re Building</div>
+<p>The same loan scenario one more time, now using or. The loan is approved if the applicant meets either the salary requirement OR the years requirement. Not necessarily both. This is a deliberately more lenient version of the qualifier, designed to show how or differs from and.</p>
+<div class="lc-h3 lc-h3--yellow">Step-By-Step Instructions</div>
+<ol>
+<li>Open your textbook to Program 3-8.</li>
+<li>Create a new file named loan_qualifier3.py.</li>
+<li>Type the code, noting the switch from and to or.</li>
+<li>Run it: meet only salary: should approve. Meet only years, should approve. Meet neither, should deny.</li>
+</ol>
+<div class="lc-callout lc-callout--tip">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 4 C10 4 6 8 6 13 C6 17 9 20 11 22 L11 24 L19 24 L19 22
+                 C21 20 24 17 24 13 C24 8 20 4 15 4 Z" stroke="#000" stroke-linejoin="round" stroke-width="2.5"></path>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="11" x2="19" y1="26" y2="26"></line>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="8" y2="16"></line>
+<circle cx="15" cy="19" fill="#000" r="1.5"></circle>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">or Requires Only ONE Condition to Be True</div>
+<div class="lc-callout__body">
+<p>With or, the expression is true if at least one condition is true. It is only false when ALL conditions are false. Run the same three test cases you used for loan_qualifier2.py and compare the results.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sx-botnav"><a class="sx-next" data-tab="t4-final-checklist" href="#t4-final-checklist">Next: Final Checklist →</a></div></div>
+</div></section><section class="sx-panel" id="p-t4-final-checklist" data-tab="t4-final-checklist" hidden><div class="lc-card lc-card--red">
+<div class="lc-topper">
+<div class="lc-topper-title">Final Checklist</div>
+<div class="lc-sub-banner">Check It Before You Wreck It</div>
+</div>
+<div class="lc-panel"><a class="sx-back" data-tab="t3-programs" href="#t3-programs">← Back: Programs</a>
+<div class="lc-h3 lc-h3--yellow">Before You Submit</div>
+<ul class="lc-checklist">
+<li class="lc-checklist-item">
+<span class="lc-checklist__box"></span>
+<span class="lc-checklist__label">test_average.py runs and output matches the book</span>
+</li>
+<li class="lc-checklist-item">
+<span class="lc-checklist__box"></span>
+<span class="lc-checklist__label">auto_repair_payroll.py runs and output matches the book</span>
+</li>
+<li class="lc-checklist-item">
+<span class="lc-checklist__box"></span>
+<span class="lc-checklist__label">password.py runs and output matches the book</span>
+</li>
+<li class="lc-checklist-item">
+<span class="lc-checklist__box"></span>
+<span class="lc-checklist__label">sort_names.py runs and output matches the book</span>
+</li>
+<li class="lc-checklist-item">
+<span class="lc-checklist__box"></span>
+<span class="lc-checklist__label">loan_qualifier.py runs and output matches the book</span>
+</li>
+<li class="lc-checklist-item">
+<span class="lc-checklist__box"></span>
+<span class="lc-checklist__label">grader.py runs and output matches the book</span>
+</li>
+<li class="lc-checklist-item">
+<span class="lc-checklist__box"></span>
+<span class="lc-checklist__label">loan_qualifier2.py runs and output matches the book</span>
+</li>
+<li class="lc-checklist-item">
+<span class="lc-checklist__box"></span>
+<span class="lc-checklist__label">loan_qualifier3.py runs and output matches the book</span>
+</li>
+</ul>
+<div class="lc-callout lc-callout--info">
+<div class="lc-callout__icon">
+<svg fill="none" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
+<circle cx="15" cy="15" r="11" stroke="#000" stroke-width="2.5"></circle>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="15" y1="15" y2="9"></line>
+<line stroke="#000" stroke-linecap="round" stroke-width="2.5" x1="15" x2="19" y1="15" y2="17"></line>
+</svg>
+</div>
+<div class="lc-callout__bubble">
+<div class="lc-callout__title">All Due Times Are 11:59 p.m. US Central Time</div>
+<div class="lc-callout__body">
+<p>ProgEx and Lab deadlines are <strong>11:59 p.m. US Central Time</strong> (the home time zone of UT San Antonio) on their due date, no matter where you are located. Module exams open Sunday and close the following Tuesday at the same 11:59 p.m. US Central Time. Canvas enforces this cutoff automatically, so submit early to be safe.</p>
+</div>
+</div>
+</div>
+<div class="lc-h3 lc-h3--yellow">Scope Reminder</div>
+<p>These are Chapter 3 BookEx exercises. You are typing Gaddis programs exactly as written. No loops, functions, or techniques from later chapters are needed or expected.</p>
+<div class="lc-h3 lc-h3--yellow">Permitted Techniques</div>
+<div class="lc-permitted">
+<p class="lc-permitted__chapters"><strong>Chapters in scope:</strong> 2–3</p>
+<ul class="lc-permitted__list">
+<li>if, if-else, nested if-else, if-elif-else</li>
+<li>Comparison operators: &gt;, &lt;, &gt;=, &lt;=, ==, !=</li>
+<li>Logical operators: and, or, not</li>
+<li>Named constants (ALL_CAPS variables)</li>
+<li>All Chapter 2 techniques: variables, input(), arithmetic, f-strings</li>
+</ul>
+<p class="lc-permitted__not-permitted"><strong>Not permitted:</strong> loops, functions, lists: anything from chapters not yet covered</p>
+</div>
+<div class="lc-h3 lc-h3--yellow">Academic Integrity</div>
+<p>All submitted code must be your own work. You may use your textbook, class notes, the BookEx reference guides, and course-provided resources. Do not share code with other students or submit AI-generated solutions as your own. If you are unsure whether a resource is permitted, ask first.</p>
+<div class="sx-botnav"><a class="sx-next" data-tab="t5-need-help" href="#t5-need-help">Next: Need Help? →</a></div></div>
+</div></section><section class="sx-panel" id="p-t5-need-help" data-tab="t5-need-help" hidden><div class="lc-card lc-card--purple">
+<div class="lc-topper">
+<div class="lc-topper-title">Need Help?</div>
+<div class="lc-sub-banner">Look No Further!</div>
+</div>
+<div class="lc-panel"><a class="sx-back" data-tab="t4-final-checklist" href="#t4-final-checklist">← Back: Final Checklist</a>
+<div class="lc-h3 lc-h3--yellow">If You Get Stuck</div>
+<ul>
+<li>Re-read the checkpoint and compare your code to the book line by line. Indentation errors are the most common culprit in Chapter 3</li>
+<li>Run the program with multiple test values to exercise all branches, not just one</li>
+<li>Submit to CodeGrade early. It shows exactly which test cases pass and which fail</li>
+<li>Post in the course Discord if you are stuck after two attempts (describe the error, do not post your code)</li>
+<li>Come to Tuesday office hours if you are still stuck</li>
+</ul>
+<div class="lc-h3 lc-h3--yellow">Contact &amp; Resources</div>
+<div class="lc-contact-grid">
+<div class="lc-contact-card">
+<div class="lc-contact-card__label">Course Discord</div>
+<div class="lc-contact-card__value">Post in <strong>#module-1-help</strong>. Fastest response, and classmates and the instructor both monitor it</div>
+</div>
+<div class="lc-contact-card">
+<div class="lc-contact-card__label">Book a 1-on-1</div>
+<div class="lc-contact-card__value">In person or online, 15 to 60 minutes<br/>
+<a href="https://calendly.com/john-newsom-utsa" target="_blank">Book via Calendly</a>
+</div>
+</div>
+<div class="lc-contact-card">
+<div class="lc-contact-card__label">Tuesday Office Hours</div>
+<div class="lc-contact-card__value">Tuesdays at 6:00 PM Central, on Zoom. Drop-in for general questions, not 1-on-1. I open it up at 6:00 and shut it down at 6:05 if nobody shows.<br/>
+<a href="https://utsa.zoom.us/j/96542097913" target="_blank">Join Zoom</a>
+</div>
+</div>
+<div class="lc-contact-card">
+<div class="lc-contact-card__label">Email</div>
+<div class="lc-contact-card__value">
+<a href="mailto:john.newsom@utsa.edu">john.newsom@utsa.edu</a><br/>
           Include your section number and abc123
         </div>
-      </div>
-      <div class="lc-contact-card">
-        <div class="lc-contact-card__label">CodeGrade</div>
-        <div class="lc-contact-card__value">Submit early and often. Feedback is instant and submissions are unlimited</div>
-      </div>
-    </div>
-  </div>
 </div>
-
+<div class="lc-contact-card">
+<div class="lc-contact-card__label">CodeGrade</div>
+<div class="lc-contact-card__value">Submit early and often. Feedback is instant and submissions are unlimited</div>
 </div>
-<script src="https://jfnewsom.github.io/is2053-assets/nav.js"></script>
-</body>
-</html>
+</div>
+</div>
+</div></section></main>
+<div id="sx-diag" hidden></div>
+<script>
+(function(){
+const qs=new URLSearchParams(location.search), nav=document.querySelector('.sx-tabs');
+const inIframe=window.self!==window.top, pos={}; let cur=null;
+function show(id,push){
+  let spot=null;
+  if(!document.getElementById('p-'+id)){
+    spot=id?document.getElementById(id):null;
+    const owner=spot&&spot.closest('.sx-panel');
+    id=owner?owner.dataset.tab:'t1-start';
+  }
+  if(cur) pos[cur]=scrollY;
+  document.querySelectorAll('.sx-panel').forEach(p=>p.hidden=p.dataset.tab!==id);
+  document.querySelectorAll('.sx-tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
+  cur=id;
+  const a=nav.querySelector('[aria-selected=true]'); if(a) a.scrollIntoView({block:'nearest',inline:'center'});
+  scrollTo(0,pos[id]||0);
+  if(push) history.replaceState(null,'','#'+id);
+  document.getElementById('sx-newtab').href=location.href.split('#')[0]+'#'+id;
+  if(spot) spot.scrollIntoView();
+  fades(); diag();
+}
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-tab]'); if(a){e.preventDefault();show(a.dataset.tab,true);return;}
+  const c=e.target.closest('.sx-card'); if(!c)return;
+  const box=c.closest('.sx-cards'), open=c.getAttribute('aria-expanded')==='true';
+  box.querySelectorAll('.sx-card').forEach(b=>b.setAttribute('aria-expanded','false'));
+  box.querySelectorAll('.sx-cardpanel').forEach(p=>p.hidden=true);
+  if(!open){c.setAttribute('aria-expanded','true');box.querySelector('.sx-cardpanel[data-i="'+c.dataset.i+'"]').hidden=false;}
+});
+const L=document.querySelector('.sx-fade.l'),R=document.querySelector('.sx-fade.r');
+function fades(){L.classList.toggle('on',nav.scrollLeft>4);R.classList.toggle('on',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4);}
+nav.addEventListener('scroll',fades); addEventListener('resize',()=>{fades();diag();});
+L.onclick=()=>nav.scrollBy({left:-nav.clientWidth*.7,behavior:'smooth'});R.onclick=()=>nav.scrollBy({left:nav.clientWidth*.7,behavior:'smooth'});
+if(inIframe) document.getElementById('sx-newtab').hidden=false;
+function diag(){ if(qs.get('diag')!=='1')return; const d=document.getElementById('sx-diag'); d.hidden=false;
+  d.textContent=['iframe: '+inIframe,'viewport: '+innerWidth+' x '+innerHeight,'page height: '+document.documentElement.scrollHeight,
+  'bar top: '+Math.round(document.querySelector('.sx-bar').getBoundingClientRect().top),'tab: '+cur].join('\n');}
+addEventListener('scroll',diag,{passive:true});
+show(location.hash.slice(1)||'t1-start',false);
+})();
+</script><script src="https://jfnewsom.github.io/is2053-assets/nav.js"></script>
+</body></html>

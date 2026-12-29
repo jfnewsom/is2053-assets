@@ -70,6 +70,8 @@ import json
 import os
 import sys
 
+import render_lab_tabbed as T
+
 REPO = os.path.dirname(os.path.abspath(__file__))
 RENDERER = 'support_page'
 
@@ -221,7 +223,40 @@ def normalize(data):
     return [card]
 
 
+def render_tabs(data, where):
+    """A support page split into tabs, in the same shell as the lab sheets.
+
+    "tabs" lists {id, name, title, blocks[]}: indexes into the first card's
+    blocks. The tab with "recordings": true also gets the second card, the
+    markers that render_modules.py fills.
+    """
+    cards = normalize(data)
+    hero = cards[0]
+    badge = hero['topper']
+    tabs = []
+    for tab in data['tabs']:
+        body = '\n\n'.join(
+            render_block(hero['blocks'][i], where) for i in tab['blocks'])
+        if tab.get('lead'):
+            body = f'<p class="sx-hint">{badge["subBanner"]}</p>\n' + body
+            body += (f'\n<div class="lc-page-footer">{hero["footer_html"]}'
+                     '</div>')
+        if tab.get('recordings'):
+            body += '\n' + cards[1]['raw']
+        head = T.header(badge['badgeWord'], badge['badgeNum'], tab['title'])
+        tabs.append((tab['id'], tab['name'], 'path', head, body))
+    html = T.page({'meta': {'title': data['tabTitle']}}, tabs)
+    head_extra = ''.join(f'{line}\n' for line in data.get('extraHead', []))
+    html = html.replace('href="../../labs.css">', 'href="../../labs.css">\n'
+                        + head_extra
+                        + '<style>.sx-bar{position:static}</style>')
+    return html.replace('</body>', '<script src="https://jfnewsom.github.io/'
+                        'is2053-assets/nav.js"></script>\n</body>')
+
+
 def render_page(data, where):
+    if data.get('tabs'):
+        return render_tabs(data, where)
     cards = [render_card(c, where) for c in normalize(data)]
     head_extra = ''.join(f'  {line}\n' for line in data.get('extraHead', []))
     return (

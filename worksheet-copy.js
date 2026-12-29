@@ -29,8 +29,15 @@
   /* ── DOM transforms shared between rich and plain ─────────── */
 
   function stripCopyBar(root) {
-    var bar = root.querySelector('.ws-copy-bar');
-    if (bar) bar.parentNode.removeChild(bar);
+    var extras = root.querySelectorAll('.ws-copy-bar, .sx-back, .sx-botnav');
+    for (var i = 0; i < extras.length; i++) {
+      extras[i].parentNode.removeChild(extras[i]);
+    }
+    // Every tab goes into the copy, not only the one on screen.
+    var hidden = root.querySelectorAll('[hidden]');
+    for (var j = 0; j < hidden.length; j++) {
+      hidden[j].removeAttribute('hidden');
+    }
   }
 
   function promoteHeadings(root) {

@@ -26,6 +26,8 @@ HELP_VARIANTS = {"info", "pitfall", "tip", "bookex", "strategy"}
 
 TAB_COLORS = {  # tab id prefix -> card color (matches labs.css .lc-card--*)
     "start": "blue", "cp": "green", "finish": "red", "outline": "cyan", "strings": "orange",
+    "build": "green", "test": "orange",
+    "course": "cyan", "resources": "orange", "modules": "green",
 }
 ACCENT = {"blue": "#0055FF", "green": "#39FF14", "red": "#FF1744", "cyan": "#00FFFF",
           "orange": "#FF6B1A", "purple": "#BF40FF"}
@@ -278,7 +280,12 @@ body{margin:0}
 const qs=new URLSearchParams(location.search), nav=document.querySelector('.sx-tabs');
 const inIframe=window.self!==window.top, pos={}; let cur=null;
 function show(id,push){
-  if(!document.getElementById('p-'+id)) id='{{DEFAULT}}';
+  let spot=null;
+  if(!document.getElementById('p-'+id)){
+    spot=id?document.getElementById(id):null;
+    const owner=spot&&spot.closest('.sx-panel');
+    id=owner?owner.dataset.tab:'{{DEFAULT}}';
+  }
   if(cur) pos[cur]=scrollY;
   document.querySelectorAll('.sx-panel').forEach(p=>p.hidden=p.dataset.tab!==id);
   document.querySelectorAll('.sx-tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
@@ -287,8 +294,10 @@ function show(id,push){
   scrollTo(0,pos[id]||0);
   if(push) history.replaceState(null,'','#'+id);
   document.getElementById('sx-newtab').href=location.href.split('#')[0]+'#'+id;
+  if(spot) spot.scrollIntoView();
   fades(); diag();
 }
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-tab]'); if(a){e.preventDefault();show(a.dataset.tab,true);return;}
   const c=e.target.closest('.sx-card'); if(!c)return;
