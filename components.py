@@ -6,6 +6,7 @@ Used by: render_lab.py, render_bookex.py
 Source of truth: IS2053_JSON_Schema_Spec_v1.md
 """
 
+import json
 import html as html_lib
 import os
 import io
@@ -153,7 +154,7 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 DEADLINE_CALLOUT_TITLE = "All Due Times Are 11:59 p.m. US Central Time"
 DEADLINE_CALLOUT_BODY = (
-    "BookEx and Lab deadlines are <strong>11:59 p.m. US Central Time</strong> "
+    "ProgEx and Lab deadlines are <strong>11:59 p.m. US Central Time</strong> "
     "(the home time zone of UT San Antonio) on their due date, no matter where "
     "you are located. Module exams open Sunday and close the following Tuesday "
     "at the same 11:59 p.m. US Central Time. Canvas enforces this cutoff "
@@ -1246,7 +1247,67 @@ CONTACT_GRID_HTML = """    <div class="lc-contact-grid">
 """
 
 
-def render_need_help(need_help: dict, module: int) -> str:
+# ── Videos on assignment sheets ───────────────────────────────────────
+# Every link comes from pages/support/json/modules.json, the same file that
+# drives the recordings lists. Set _meta.showLabWalkthroughsOnSheets to true
+# once the walkthroughs match the current labs.
+
+def _recordings():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "pages", "support", "json", "modules.json")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def videos_for_lab(lab_id: str) -> list:
+    """lab_id like '2-1'. Returns [(label, url or None)] for that lab."""
+    data = _recordings()
+    show = data["_meta"].get("showLabWalkthroughsOnSheets", False)
+    wanted = f"Lab {lab_id.replace('-', '.')} ("
+    for module in data["modules"]:
+        for row in module["card4_recordings"]["rows"]:
+            if not row["label"].startswith(wanted):
+                continue
+            out = [("Lab walkthrough", row.get("lab_walkthrough_url") if show else None)]
+            if row.get("chapter_notes_url"):
+                out.append(("Chapter video", row["chapter_notes_url"]))
+            return out
+    return []
+
+
+def videos_for_chapter(chapter: int) -> list:
+    """The first two recording rows of module N hold chapters 2N and 2N+1."""
+    for module in _recordings()["modules"]:
+        if module["num"] == chapter // 2:
+            rows = module["card4_recordings"]["rows"]
+            url = rows[chapter % 2].get("chapter_notes_url")
+            return [(f"Chapter {chapter} video", url)] if url else []
+    return []
+
+
+def render_videos(videos: list) -> str:
+    """Compact play buttons. The player loads only when one is clicked."""
+    if not videos:
+        return ""
+    play = ("var f=document.createElement('iframe');f.src=this.dataset.src;"
+            "f.title=this.dataset.title;f.allow='autoplay';f.allowFullscreen=true;"
+            "f.className='lc-video__frame';this.replaceWith(f)")
+    out = ""
+    for label, url in videos:
+        if url:
+            embed = (url.replace("Viewer.aspx", "Embed.aspx")
+                     + "&autoplay=true&offerviewer=true&showtitle=true"
+                       "&showbrand=false&captions=false&interactivity=all")
+            out += (f'<button type="button" class="lc-video" data-src="{embed}" '
+                    f'data-title="{label}" onclick="{play}">'
+                    f'<span class="lc-video__play">&#9654;</span>{label}</button>')
+        else:
+            out += (f'<span class="lc-video lc-video--soon">'
+                    f'<span class="lc-video__play">&#9654;</span>{label}: coming soon</span>')
+    return f'    <div class="lc-videos">{out}</div>\n'
+
+
+def render_need_help(need_help: dict, module: int, videos: list = None) -> str:
     """Render the full purple Need Help card.
 
     The Course Discord card's channel reference is rewired to point at
@@ -1272,5 +1333,5 @@ def render_need_help(need_help: dict, module: int) -> str:
     return f"""{card_open("purple")}
 {topper("Need Help?", "Look No Further!")}
 {panel_open()}
-{stuck_block}    <div class="lc-h3 lc-h3--yellow">Contact &amp; Resources</div>
+{stuck_block}{render_videos(videos or [])}    <div class="lc-h3 lc-h3--yellow">Contact &amp; Resources</div>
 {contact_grid}{panel_close()}{card_close()}"""

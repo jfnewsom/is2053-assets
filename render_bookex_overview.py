@@ -189,7 +189,7 @@ def render_page(data):
     intro = render_intro(data['intro'])
     workflow = render_workflow(data['workflow'])
     chapters = render_chapters(data['chapters'])
-    scoring = render_scoring(data['scoring'])
+    scoring = render_scoring(data['scoring']) if 'scoring' in data else ''
 
     return (
         '<!DOCTYPE html>\n'
@@ -204,7 +204,7 @@ def render_page(data):
         '<body>\n'
         '<div class="lc-wrapper">\n\n\n'
         f'  <!-- ══════════════════════════════════════════════════════════\n'
-        f'       BookEx Overview — single card, sections within\n'
+        f'       {data["card"]["topperTitle"]} overview: single card, sections within\n'
         f'  ══════════════════════════════════════════════════════════ -->\n'
         f'  <div class="lc-card lc-card--{color}">\n'
         f'{topper}\n'
@@ -227,8 +227,14 @@ def render_page(data):
 
 def main():
     repo_root = Path(__file__).resolve().parent
-    src = repo_root / 'pages' / 'support' / 'json' / 'bookex.json'
-    out = repo_root / 'pages' / 'support' / 'bookex-overview.html'
+    for name in ('bookex', 'progex'):
+        build(repo_root, name)
+
+
+def build(repo_root, name):
+    """Render one overview page from its JSON."""
+    src = repo_root / 'pages' / 'support' / 'json' / f'{name}.json'
+    out = repo_root / 'pages' / 'support' / f'{name}-overview.html'
 
     print(f'Reading {src}')
     with open(src) as f:

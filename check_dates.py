@@ -43,9 +43,12 @@ FIRST_DAY = datetime.date(2026, 8, 19)
 LAST_DAY = datetime.date(2026, 12, 14)
 
 # Dates that are correct despite sitting outside the window. Empty today; add
-# entries as (month, day, 'why'), never by widening the window, so each
+# entries as (month, day): 'why', never by widening the window, so each
 # exception stays justified in writing.
-ALLOWED_OUTSIDE = {}
+ALLOWED_OUTSIDE = {
+    (3, 12): 'ProgEx 8.1 sample output: a coupon date typed as input, not a term date',
+    (12, 5): 'ProgEx 8.1 sample output: a coupon date typed as input, not a term date',
+}
 
 MONTHS = {}
 for _i, _m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July',

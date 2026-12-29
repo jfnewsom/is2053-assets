@@ -140,7 +140,8 @@ def build(d):
     if ov.get("textbookReference"):
         cards.append((icon("bookex"), "Textbook Reference", f'<p>{ov["textbookReference"]}</p>'))
     from render_lab import AI_NOTICE_HTML
-    body = ""
+    videos = C.videos_for_lab(meta["labId"][4:])
+    body = C.render_videos(videos)
     if ov.get("heroImage"):
         # The walkthrough deck's opener (Spring 2027 art), beside the intro.
         hero = ov["heroImage"]
@@ -174,7 +175,7 @@ def build(d):
     finish = (C.render_h3({"label": "Program Requirements"}, "red") + C.render_program_requirements(ov.get("programRequirements", []))
               + C.render_h3({"label": "Named Constants"}, "red") + C.render_named_constants(ov.get("namedConstants", []))
               + inner(C.render_final_checklist(fc_nodigest)))
-    help_inner = inner(C.render_need_help(nh, meta.get("module", 1)))
+    help_inner = inner(C.render_need_help(nh, meta.get("module", 1), videos))
     finish += cards_row([(icon("info"), "Need Help?", help_inner)])
     tabs.append(("finish", "Finish", "path", header("LAB", labnum, "Before You Submit"), finish))
 

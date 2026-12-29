@@ -43,6 +43,7 @@
   const SC   = BASE + TREE + 'scenario/';
   const L    = BASE + TREE + 'labs/';
   const BX   = BASE + TREE + 'bookex/';
+  const PX   = BASE + TREE + 'progex/';
 
   /* ── Fonts ──────────────────────────────────────────────── */
   if (!document.querySelector('link[href*="Roboto+Slab"]') &&
@@ -347,14 +348,49 @@
       </div>
     </div>` : '';
 
+  const progexDropdown = showFull ? `
+    <div class="nav-item">
+      <div class="nav-trigger">ProgEx <span class="nav-caret">&#9660;</span></div>
+      <div class="nav-dropdown">
+        <div class="drop-label">Programming Exercises</div>
+        ${link('ProgEx Overview', S + 'progex-overview.html' + suffix, 'dd-purple')}
+        <div class="drop-sub">Setup &mdash; Ch. 1</div>
+        ${link('Setup Check (BookEx 0)', BX + 'BookExCH00.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 1.1', PX + 'progex-1-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 1.2', PX + 'progex-1-2.html' + suffix, 'dd-purple')}
+        <div class="drop-sub">Module 1 &mdash; Ch. 2&ndash;3</div>
+        ${link('ProgEx 2.1', PX + 'progex-2-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 2.2', PX + 'progex-2-2.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 3.1', PX + 'progex-3-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 3.2', PX + 'progex-3-2.html' + suffix, 'dd-purple')}
+        <div class="drop-sub">Module 2 &mdash; Ch. 4&ndash;5</div>
+        ${link('ProgEx 4.1', PX + 'progex-4-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 4.2', PX + 'progex-4-2.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 5.1', PX + 'progex-5-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 5.2', PX + 'progex-5-2.html' + suffix, 'dd-purple')}
+        <div class="drop-sub">Module 3 &mdash; Ch. 6&ndash;7</div>
+        ${link('ProgEx 6.1', PX + 'progex-6-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 6.2', PX + 'progex-6-2.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 7.1', PX + 'progex-7-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 7.2', PX + 'progex-7-2.html' + suffix, 'dd-purple')}
+        <div class="drop-sub">Module 4 &mdash; Ch. 8&ndash;9</div>
+        ${link('ProgEx 8.1', PX + 'progex-8-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 8.2', PX + 'progex-8-2.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 9.1', PX + 'progex-9-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 9.2', PX + 'progex-9-2.html' + suffix, 'dd-purple')}
+        <div class="drop-sub">Module 5 &mdash; Ch. 10</div>
+        ${link('ProgEx 10.1', PX + 'progex-10-1.html' + suffix, 'dd-purple')}
+        ${link('ProgEx 10.2', PX + 'progex-10-2.html' + suffix, 'dd-purple')}
+      </div>
+    </div>` : '';
+
   const bookexDropdown = showFull ? `
     <div class="nav-item">
       <div class="nav-trigger">BookEx <span class="nav-caret">&#9660;</span></div>
       <div class="nav-dropdown">
-        <div class="drop-label">Book Exercises</div>
+        <div class="drop-label">Book Exercises (optional practice)</div>
         ${link('BookEx Overview', S + 'bookex-overview.html' + suffix, 'dd-purple')}
         <div class="drop-sub">Module 1 &mdash; Ch. 2&ndash;3</div>
-        ${link('Setup Check (BookEx 0)', BX + 'BookExCH00.html' + suffix, 'dd-purple')}
         ${link('Chapter 2',  BX + 'BookExCH02.html' + suffix, 'dd-purple')}
         ${link('Chapter 3',  BX + 'BookExCH03.html' + suffix, 'dd-purple')}
         <div class="drop-sub">Module 2 &mdash; Ch. 4&ndash;5</div>
@@ -414,6 +450,7 @@
 
         ${modulesDropdown}
         ${labsDropdown}
+        ${progexDropdown}
         ${bookexDropdown}
 
         <div class="nav-item">

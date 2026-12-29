@@ -32,6 +32,12 @@ for f in pages/bookex/json/bookex-ch*.json; do
 done
 
 echo ""
+echo "Re-rendering ProgEx pages..."
+for f in pages/progex/json/progex-*.json; do
+    python3 render_progex.py "$f" > /dev/null; note "$f"
+done
+
+echo ""
 echo "Re-rendering study worksheets..."
 for f in pages/support/json/study_worksheets/module_*_worksheet.json; do
     n=$(basename "$f" | cut -d_ -f2)
@@ -69,7 +75,7 @@ echo "Checking for unwired renderers..."
 UNWIRED=0
 for s in render_*.py; do
     case "$s" in
-        render_lab.py|render_lab_tabbed.py|render_bookex.py|render_study_worksheet.py) continue ;;
+        render_lab.py|render_lab_tabbed.py|render_bookex.py|render_progex.py|render_study_worksheet.py) continue ;;
     esac
     if ! grep -q "$s" "$0"; then
         echo "  ✗ $s exists but is NOT in render_all.sh — add it"
